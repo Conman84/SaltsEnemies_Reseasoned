@@ -22,7 +22,7 @@ namespace SaltsEnemies_Reseasoned
                 OverworldDeadSprite = ResourceLoader.LoadSprite("YellowBotDead.png", new Vector2(0.5f, 0f), 32),
                 DamageSound = "event:/Hawthorne/Noise/ApparatusHit",
                 DeathSound = "event:/Hawthorne/Noise/ApparatusDie",
-                AbilitySelector = BotGeneral.Selector
+                //AbilitySelector = BotGeneral.Selector
             };
             yellow.PrepareMultiEnemyPrefab("assets/bot/YellowBot_Enemy.prefab", SaltsReseasoned.saltsAssetBundle, SaltsReseasoned.saltsAssetBundle.LoadAsset<GameObject>("assets/bot/YellowBot_Gibs.prefab").GetComponent<ParticleSystem>());
             (yellow.enemy.enemyTemplate as MultiSpriteEnemyLayout).OtherRenderers = new SpriteRenderer[]
@@ -32,11 +32,11 @@ namespace SaltsEnemies_Reseasoned
                 yellow.enemy.enemyTemplate.m_Data.m_Locator.transform.Find("Sprite").Find("WALL_T").GetComponent<SpriteRenderer>(),
             };
             yellow.AddUnitType("Robot");
-            yellow.AddPassives(new BasePassiveAbilitySO[] { BotGeneral.Pillar, Passives.MultiAttack2 });
+            yellow.AddPassives(new BasePassiveAbilitySO[] { BotGeneral.Pillar, Passives.Forgetful });
 
             Ability test = new Ability("Please the Point", "PleaseThePoint_A");
             test.Description = "If the Opposing party member used Pigment of this enemy's health color last turn, deal an Agonizing amount of damage to them.";
-            test.Rarity = Rarity.GetCustomRarity("bot3");
+            test.Rarity = Rarity.Common;
             test.Effects = Effects.GenerateEffect(ScriptableObject.CreateInstance<YellowBotSpecialEffect>(), 10, Slots.Front).SelfArray();
             test.AddIntentsToTarget(Slots.Front, ["Misc_Hidden", IntentType_GameIDs.Damage_7_10.ToString()]);
             test.Visuals = CustomVisuals.GetVisuals("Salt/Keyhole");

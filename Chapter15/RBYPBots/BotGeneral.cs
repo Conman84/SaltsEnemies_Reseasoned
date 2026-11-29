@@ -34,14 +34,15 @@ namespace SaltsEnemies_Reseasoned
             Ability petrify = new Ability("Bot_Petrify_A")
             {
                 Name = "Petrify",
-                Description = "Deal a Painful amount of damage to the Opposing party member and move Left. \nChange the Right enemy's health color to this enemy's health color and inflict 2 Pimples on them.",
+                Description = "Deal a Painful amount of damage to the Opposing party member and move Left. \nChange the Right enemy's health color to this enemy's health color and inflict 2 Pimples on them.\nForget \"Partition.\"",
                 Rarity = Rarity.CreateAndAddCustomRarityToPool("bot8", 8),
                 Effects = new EffectInfo[]
                 {
                     Effects.GenerateEffect(ScriptableObject.CreateInstance<DamageEffect>(), 4, Slots.Front),
                     Effects.GenerateEffect(BasicEffects.GoLeft, 1, Slots.Self),
                     Effects.GenerateEffect(ScriptableObject.CreateInstance<ChangeTargetHealthColorCasterHealthColorEffect>(), 1, Targeting.Slot_AllyRight),
-                    Effects.GenerateEffect(ScriptableObject.CreateInstance<ApplyPimplesEffect>(), 2, Targeting.Slot_AllyRight)
+                    Effects.GenerateEffect(ScriptableObject.CreateInstance<ApplyPimplesEffect>(), 2, Targeting.Slot_AllyRight),
+                    Effects.GenerateEffect(CasterForgetAbilityEffect.Create("Bot_Partition_A")),
                 },
                 Visuals = CustomVisuals.GetVisuals("Salt/Cannon"),
                 AnimationTarget = Slots.Front,
@@ -54,14 +55,15 @@ namespace SaltsEnemies_Reseasoned
             Ability partition = new Ability("Bot_Partition_A")
             {
                 Name = "Partition",
-                Description = "Deal a Painful amount of damage to the Opposing party member and move Right. \nChange the Left enemy's health color to this enemy's health color and inflict 2 Pimples on them.",
+                Description = "Deal a Painful amount of damage to the Opposing party member and move Right. \nChange the Left enemy's health color to this enemy's health color and inflict 2 Pimples on them.\nForget \"Petrify.\"",
                 Rarity = Rarity.GetCustomRarity("bot8"),
                 Effects = new EffectInfo[]
                 {
                     Effects.GenerateEffect(ScriptableObject.CreateInstance<DamageEffect>(), 4, Slots.Front),
                     Effects.GenerateEffect(BasicEffects.GoRight, 1, Slots.Self),
                     Effects.GenerateEffect(ScriptableObject.CreateInstance<ChangeTargetHealthColorCasterHealthColorEffect>(), 1, Targeting.Slot_AllyLeft),
-                    Effects.GenerateEffect(ScriptableObject.CreateInstance<ApplyPimplesEffect>(), 2, Targeting.Slot_AllyLeft)
+                    Effects.GenerateEffect(ScriptableObject.CreateInstance<ApplyPimplesEffect>(), 2, Targeting.Slot_AllyLeft),
+                    Effects.GenerateEffect(CasterForgetAbilityEffect.Create("Bot_Petrify_A")),
                 },
                 Visuals = CustomVisuals.GetVisuals("Salt/Cannon"),
                 AnimationTarget = Slots.Front,
@@ -91,26 +93,33 @@ namespace SaltsEnemies_Reseasoned
 
             ApplyPimplesEffect rando = ScriptableObject.CreateInstance<ApplyPimplesEffect>();
             rando._RandomBetweenPrevious = true;
+
+            RemoveTargetSpecifiedAbilitiesEffect pop_post = ScriptableObject.CreateInstance<RemoveTargetSpecifiedAbilitiesEffect>();
+            pop_post.ability = "Bot_Postular_A";
+            pop_post.ShowPopup = false;
+            Rarity.CreateAndAddCustomRarityToPool("bot3", 3);
+
             Ability postular = new Ability("Bot_Postular_A")
             {
                 Name = "Postular",
-                Description = "Inflict 2 Pimples on all enemies with this enemy's health color.\nIf all enemies have Pimples, gain Construct, rerolling their Construct ability if they already have it. Otherwise, lose Construct.",
-                Rarity = Rarity.CreateAndAddCustomRarityToPool("bot3", 3),
-                Priority = Priority.ExtremelySlow,
+                Description = "Inflict 2 Pimples on all enemies with this enemy's health color.\nIf all enemies have Pimples, lose this ability and gain \"Construct\" as a passive.",
+                Rarity = Rarity.GetCustomRarity("rarity5"),
+                Priority = Priority.Slow,
                 Effects = new EffectInfo[]
                 {
                             Effects.GenerateEffect(ScriptableObject.CreateInstance<ApplyPimplesEffect>(), 2, TargettingBySameHealthColor.Create(true, false)),
                             Effects.GenerateEffect(BasicEffects.Empty, 1, Slots.Self, ScriptableObject.CreateInstance<AllAlliesPimplesEffectCondition>()),
-                            Effects.GenerateEffect(reroll, 1, Slots.Self, BasicEffects.DidThat(true)),
-                            Effects.GenerateEffect(gain, 1, Slots.Self, BasicEffects.DidThat(true, 2)),
-                            Effects.GenerateEffect(lose, 1, Slots.Self, BasicEffects.DidThat(false, 3))
+                            Effects.GenerateEffect(pop_post, 1, Slots.Self, BasicEffects.DidThat(true)),
+                            Effects.GenerateEffect(reroll, 1, Slots.Self, BasicEffects.DidThat(true, 2)),
+                            Effects.GenerateEffect(gain, 1, Slots.Self, BasicEffects.DidThat(true, 3)),
+                            //Effects.GenerateEffect(lose, 1, Slots.Self, BasicEffects.DidThat(false, 3))
                 },
                 Visuals = CustomVisuals.GetVisuals("Salt/Pop"),
                 AnimationTarget = TargettingBySameHealthColor.Create(true, false),
             };
             postular.AddIntentsToTarget(TargettingBySameHealthColor.Create(true, false), Pimples.Intent.SelfArray());
             postular.AddIntentsToTarget(Slots.Self, [IntentType_GameIDs.PA_Construct.ToString()]);
-            Middle = postular.GenerateEnemyAbility(true);
+            Middle = postular.GenerateEnemyAbility();
 
             Selector = ScriptableObject.CreateInstance<AbilitySelector_Bots>();
             Selector.Isolate = new string[] { "Bot_Petrify_A", "Bot_Partition_A" };

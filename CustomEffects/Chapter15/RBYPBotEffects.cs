@@ -1,5 +1,6 @@
 ﻿using BrutalAPI;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
@@ -298,6 +299,141 @@ namespace SaltEnemies_Reseasoned
             }
             exitAmount = list.Count;
             return exitAmount > 0;
+        }
+    }
+
+    public class CasterForgetAbilityEffect : EffectSO
+    {
+        public string ability;
+        public override bool PerformEffect(CombatStats stats, IUnit caster, TargetSlotInfo[] targets, bool areTargetSlots, int entryVariable, out int exitAmount)
+        {
+            exitAmount = 0;
+            if (caster is EnemyCombat enemy)
+            {
+                enemy.ForgetAbility(ability);
+                return true;
+            }
+            return false;
+        }
+        public static CasterForgetAbilityEffect Create(string abil)
+        {
+            CasterForgetAbilityEffect ret = ScriptableObject.CreateInstance<CasterForgetAbilityEffect>();
+            ret.ability = abil;
+            return ret;
+        }
+    }
+
+
+    public class RemoveTargetSpecifiedAbilitiesEffect : EffectSO
+    {
+        public string ability;
+        public bool ShowPopup;
+        public override bool PerformEffect(CombatStats stats, IUnit caster, TargetSlotInfo[] targets, bool areTargetSlots, int entryVariable, out int exitAmount)
+        {
+            exitAmount = 0;
+
+            foreach (TargetSlotInfo target in targets)
+            {
+                if (target.HasUnit)
+                {
+                    if (target.Unit is CharacterCombat chara)
+                    {
+                        for (int i = 0; i < chara.CombatAbilities.Count; i++)
+                        {
+                            AbilitySO abil = chara.CombatAbilities[i].ability;
+                            if (abil.name != ability) continue;
+
+                            chara.CombatAbilities.RemoveAt(i);
+
+                            if (ShowPopup) CombatManager.Instance.AddUIAction(new DestroyAbilityUIAction(chara.ID, chara.IsUnitCharacter, abil._abilityName, abil.abilitySprite));
+
+                            exitAmount++;
+
+                            break;
+                        }
+
+                        CombatManager.Instance.AddUIAction(new CharacterUpdateAllAttacksUIAction(chara.ID, chara.CombatAbilities.ToArray()));
+                    }//chara
+                    else if (target.Unit is EnemyCombat enemy)
+                    {
+                        //remove abilities
+                        for (int i = 0; i < enemy.Abilities.Count; i++)
+                        {
+                            AbilitySO abil = enemy.Abilities[i].ability;
+                            if (abil.name != ability) continue;
+
+                            enemy.Abilities.RemoveAt(i);
+
+                            if (ShowPopup) CombatManager.Instance.AddUIAction(new DestroyAbilityUIAction(enemy.ID, enemy.IsUnitCharacter, abil._abilityName, abil.abilitySprite));
+
+                            exitAmount++;
+
+
+                            //update timeline ids
+                            List<int> turns_removed = [];
+
+                            for (int i = stats.timeline.Round.Count - 1; i >= stats.timeline.CurrentTurn; i--)
+                            {
+                                if (stats.timeline.Round[i].isPlayer) continue;
+
+                                if (stats.timeline.Round[i].turnUnit == enemy)
+                                {
+                                    if (stats.timeline.Round[i].abilitySlot == i)
+                                    {
+                                        stats.timeline.Round.RemoveAt(i);
+                                        enemy.TurnsInTimeline--;
+                                        turns_removed.Add(i);
+                                    }
+                                    else if (stats.timeline.Round[i].abilitySlot > i)
+                                    {
+                                        TurnInfo turn = stats.timeline.Round[i];
+                                        turn.abilitySlot -= 1;
+                                        stats.timeline.Round[i] = turn;
+
+                                        TimelineInfo timeline = stats.combatUI._TimelineHandler.TimelineSlotInfo[i];
+                                        timeline.abilitySlotID = turn.abilitySlot;
+                                        stats.combatUI._TimelineHandler.TimelineSlotInfo[i] = timeline;
+                                    }
+                                }
+                            }
+
+                            CombatManager.Instance.AddUIAction(new RemoveSlotTimelineUIAction(turns_removed.ToArray()));
+                            CombatManager.Instance.AddUIAction(new UpdateTimelinePointerUIAction(stats.timeline.CurrentTurn));
+
+                            CombatManager.Instance.AddUIAction(new EnemyUpdateAllAttacksUIAction(enemy.ID, enemy.Abilities.ToArray()));
+
+                            break;
+                        }
+                    }//enemy
+                }
+            }
+
+            return exitAmount > 0;
+        }
+    }
+
+
+    public class DestroyAbilityUIAction : CombatAction
+    {
+        public int _id;
+
+        public string _itemName;
+
+        public bool _isChara;
+
+        public Sprite _itemSprite;
+
+        public DestroyAbilityUIAction(int id, bool isChara, string name, Sprite sprite = null)
+        {
+            _id = id;
+            _isChara = isChara;
+            _itemName = name;
+            _itemSprite = sprite;
+        }
+
+        public override IEnumerator Execute(CombatStats stats)
+        {
+            yield return stats.combatUI.ShowPassiveInformation(_id, _isChara, _itemName + " Removed", stats.audioController.itemConsumed, _itemSprite);
         }
     }
 }

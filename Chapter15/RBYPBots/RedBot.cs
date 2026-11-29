@@ -22,18 +22,18 @@ namespace SaltsEnemies_Reseasoned
                 OverworldDeadSprite = ResourceLoader.LoadSprite("RedBotDead.png", new Vector2(0.5f, 0f), 32),
                 DamageSound = "event:/Hawthorne/Noise/ApparatusHit",
                 DeathSound = "event:/Hawthorne/Noise/ApparatusDie",
-                AbilitySelector = BotGeneral.Selector
+                //AbilitySelector = BotGeneral.Selector
             };
             red.PrepareEnemyPrefab("assets/bot/RedBot_Enemy.prefab", SaltsReseasoned.saltsAssetBundle, SaltsReseasoned.saltsAssetBundle.LoadAsset<GameObject>("assets/bot/RedBot_Gibs.prefab").GetComponent<ParticleSystem>());
             red.AddUnitType("Robot");
-            red.AddPassives(new BasePassiveAbilitySO[] { BotGeneral.Pillar, Passives.MultiAttack2 });
+            red.AddPassives(new BasePassiveAbilitySO[] { BotGeneral.Pillar, Passives.Forgetful });
 
             Targetting_ByUnit_SideCasterColor targettingCasterColor = ScriptableObject.CreateInstance<Targetting_ByUnit_SideCasterColor>();
             targettingCasterColor.getAllies = true;
             targettingCasterColor.getAllUnitSlots = true;
             Ability test = new Ability("Please the Politics", "PleaseThePolitics_A");
             test.Description = "Deal a Painful amount of damage to all party members Opposing enemies sharing this enemy's health color.";
-            test.Rarity = Rarity.GetCustomRarity("bot3");
+            test.Rarity = Rarity.Common;
             test.Effects = Effects.GenerateEffect(ScriptableObject.CreateInstance<DamageEffect>(), 4, Targetting.Reverse(targettingCasterColor)).SelfArray();
             test.AddIntentsToTarget(Targeting.Unit_AllAllySlots, [IntentType_GameIDs.Misc_Hidden.ToString()]);
             test.AddIntentsToTarget(Targetting.Reverse(targettingCasterColor), IntentType_GameIDs.Damage_3_6.ToString().SelfArray());

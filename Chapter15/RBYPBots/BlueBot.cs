@@ -22,15 +22,15 @@ namespace SaltsEnemies_Reseasoned
                 OverworldDeadSprite = ResourceLoader.LoadSprite("BlueBotDead.png", new Vector2(0.5f, 0f), 32),
                 DamageSound = "event:/Hawthorne/Noise/ApparatusHit",
                 DeathSound = "event:/Hawthorne/Noise/ApparatusDie",
-                AbilitySelector = BotGeneral.Selector
+                //AbilitySelector = BotGeneral.Selector
             };
             blue.PrepareEnemyPrefab("assets/bot/BlueBot_Enemy.prefab", SaltsReseasoned.saltsAssetBundle, SaltsReseasoned.saltsAssetBundle.LoadAsset<GameObject>("assets/bot/BlueBot_Gibs.prefab").GetComponent<ParticleSystem>());
             blue.AddUnitType("Robot");
-            blue.AddPassives(new BasePassiveAbilitySO[] { BotGeneral.Pillar, Passives.MultiAttack2 });
+            blue.AddPassives(new BasePassiveAbilitySO[] { BotGeneral.Pillar, Passives.Forgetful });
 
             Ability test = new Ability("Please the Portrait", "PleaseThePortrait_A");
             test.Description = "If the Opposing party member used Pigment of this enemy's health color last turn, deal a Painful amount of damage to them and lower their maximum health to their current health.";
-            test.Rarity = Rarity.GetCustomRarity("bot3");
+            test.Rarity = Rarity.Common;
             test.Effects = Effects.GenerateEffect(ScriptableObject.CreateInstance<BlueBotSpecialEffect>(), 5, Slots.Front).SelfArray();
             test.AddIntentsToTarget(Slots.Front, ["Misc_Hidden", IntentType_GameIDs.Damage_3_6.ToString(), IntentType_GameIDs.Other_MaxHealth.ToString()]);
             test.Visuals = CustomVisuals.GetVisuals("Salt/Door");

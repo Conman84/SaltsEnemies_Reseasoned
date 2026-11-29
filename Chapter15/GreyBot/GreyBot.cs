@@ -114,12 +114,57 @@ namespace SaltsEnemies_Reseasoned
             sweepers.Visuals = null;
             sweepers.AnimationTarget = Slots.Front;
 
+
+            //construct that works on enemies
+            RandomAbilityPassive construct = ScriptableObject.CreateInstance<RandomAbilityPassive>();
+            construct._passiveName = LoadedAssetsHandler.GetCharacter("Doll_CH").passiveAbilities[0]._passiveName;
+            construct.passiveIcon = LoadedAssetsHandler.GetCharacter("Doll_CH").passiveAbilities[0].passiveIcon;
+            construct.m_PassiveID = LoadedAssetsHandler.GetCharacter("Doll_CH").passiveAbilities[0].m_PassiveID;
+            construct._enemyDescription = LoadedAssetsHandler.GetCharacter("Doll_CH").passiveAbilities[0]._enemyDescription;
+            construct._characterDescription = LoadedAssetsHandler.GetCharacter("Doll_CH").passiveAbilities[0]._characterDescription;
+            construct._triggerOn = new TriggerCalls[]
+            {
+                (TriggerCalls) 889532//old zensuke trigger
+            };
+            AddPassiveWithDisplayEffect gain = ScriptableObject.CreateInstance<AddPassiveWithDisplayEffect>();
+            gain.passive = construct;
+            RemovePassiveWithDisplayEffect lose = ScriptableObject.CreateInstance<RemovePassiveWithDisplayEffect>();
+            lose.passive = construct;
+
+            RerollTargetConstructEffect reroll = ScriptableObject.CreateInstance<RerollTargetConstructEffect>();
+
+            ApplyPimplesEffect rando = ScriptableObject.CreateInstance<ApplyPimplesEffect>();
+            rando._RandomBetweenPrevious = true;
+
+            RemoveTargetSpecifiedAbilitiesEffect pop_post = ScriptableObject.CreateInstance<RemoveTargetSpecifiedAbilitiesEffect>();
+            pop_post.ability = "Bot_PostPostular_A";
+            pop_post.ShowPopup = false;
+            //Rarity.CreateAndAddCustomRarityToPool("bot3", 3);
+
+            Ability postular = new Ability("Bot_PostPostular_A")
+            {
+                Name = "Post-Postular",
+                Description = "Lose this ability and Gain \"Construct\" as a passive.",
+                Rarity = Rarity.CreateAndAddCustomRarityToPool("Auditory3", 3),
+                Priority = Priority.Slow,
+                Effects = new EffectInfo[]
+                {
+                            Effects.GenerateEffect(pop_post, 1, Slots.Self),
+                            Effects.GenerateEffect(reroll, 1, Slots.Self),
+                            Effects.GenerateEffect(gain, 1, Slots.Self),
+                },
+                Visuals = CustomVisuals.GetVisuals("Salt/Pop"),
+                AnimationTarget = TargettingBySameHealthColor.Create(true, false),
+            };
+            postular.AddIntentsToTarget(Slots.Self, [IntentType_GameIDs.PA_Construct.ToString()]);
+
             //ADD ENEMY
             grey.AddEnemyAbilities(new EnemyAbilityInfo[]
             {
                 huntsman.GenerateEnemyAbility(true),
                 rush.GenerateEnemyAbility(true),
-                sweepers.GenerateEnemyAbility(true)
+                sweepers.GenerateEnemyAbility(true),
+                postular.GenerateEnemyAbility(),
             });
             grey.AddEnemy(true, true);
             grey.enemy.AddToSynodPool();
