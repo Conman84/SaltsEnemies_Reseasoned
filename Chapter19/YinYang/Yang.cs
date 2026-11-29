@@ -67,8 +67,24 @@ namespace SaltsEnemies_Reseasoned
             AbilitySO ability = bonus.GenerateEnemyAbility(false).ability;
             transform._extraAbility.ability = ability;
 
+            PerformEffectPassiveAbility discord = ScriptableObject.CreateInstance<PerformEffectPassiveAbility>();
+            discord.name = "Discord";
+            discord.m_PassiveID = "Discord_Harmony_PA";
+            discord._passiveName = "Discord";
+            discord.passiveIcon = ResourceLoader.LoadSprite("YinPassive.png");
+            discord._characterDescription = "IDFK";
+            discord._enemyDescription = "At the end of the timeline, transform into Yin.\n\"Now you become the sky, while I become the land.\"";
+            discord.doesPassiveTriggerInformationPanel = true;
+            discord._triggerOn = [StarlessPassiveAbility.Call];
+            discord.conditions = [];
+            discord.effects = [
+                Effects.GenerateEffect(BasicEffects.GetVisuals("Salt/YinYang", false, Slots.Self)),
+                Effects.GenerateEffect(yin),
+                Effects.GenerateEffect(ScriptableObject.CreateInstance<FixCasterTimelineIntentsEffect>()),
+                ];
+
             //addpassives
-            yang.AddPassives(new BasePassiveAbilitySO[] { backlash, transform });
+            yang.AddPassives(new BasePassiveAbilitySO[] { backlash, discord });
             yang.AddUnitType("FemaleID");
 
             //judge

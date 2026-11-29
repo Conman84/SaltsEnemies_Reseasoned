@@ -55,6 +55,21 @@ namespace SaltsEnemies_Reseasoned
             AbilitySO ability = bonus.GenerateEnemyAbility(false).ability;
             transform._extraAbility.ability = ability;
 
+            PerformEffectPassiveAbility harmony = ScriptableObject.CreateInstance<PerformEffectPassiveAbility>();
+            harmony.name = "Harmony";
+            harmony.m_PassiveID = "Discord_Harmony_PA";
+            harmony._passiveName = "Harmony";
+            harmony.passiveIcon = ResourceLoader.LoadSprite("YangPassive.png");
+            harmony._characterDescription = "IDFK";
+            harmony._enemyDescription = "At the end of the timeline, transform into Yang.\n\"But the world is more than dark and light.\"";
+            harmony.doesPassiveTriggerInformationPanel = true;
+            harmony._triggerOn = [StarlessPassiveAbility.Call];
+            harmony.conditions = [];
+            harmony.effects = [
+                Effects.GenerateEffect(BasicEffects.GetVisuals("Salt/YinYang", false, Slots.Self)),
+                Effects.GenerateEffect(yang),
+                Effects.GenerateEffect(ScriptableObject.CreateInstance<FixCasterTimelineIntentsEffect>()),
+                ];
 
             //splatter
             PerformEffectPassiveAbility splatter = ScriptableObject.CreateInstance<PerformEffectPassiveAbility>();
@@ -170,7 +185,7 @@ namespace SaltsEnemies_Reseasoned
             altruistic.conditions = [];
 
             //addpassives
-            yin.AddPassives(new BasePassiveAbilitySO[] { Passives.PanicAttack, Passives.Pure, Passives.Transfusion, Passives.Leaky3, Passives.Unstable, Passives.Slippery, Passives.Infantile, Violent.Generate(5), noOver, Passives.Forgetful, fluids, splatter, Passives.FleetingGenerator(10), disabled, substitute, Passives.Focus, Passives.Anointed1, Passives.Delicate, Passives.EssenceBlue, unmask, Passives.Dying, freakout, lazy, altruistic, transform });
+            yin.AddPassives(new BasePassiveAbilitySO[] { Passives.PanicAttack, Passives.Pure, Passives.Transfusion, Passives.Leaky3, Passives.Unstable, Passives.Slippery, Passives.Infantile, Violent.Generate(5), noOver, Passives.Forgetful, fluids, splatter, Passives.FleetingGenerator(10), disabled, substitute, Passives.Focus, Passives.Anointed1, Passives.Delicate, Passives.EssenceBlue, unmask, Passives.Dying, freakout, lazy, altruistic, harmony });
             yin.AddUnitType("FemaleID");
 
             //cruel

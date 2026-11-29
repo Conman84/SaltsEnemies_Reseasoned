@@ -429,6 +429,8 @@
 	  <None Remove="Chapter18\Sinker\SinkerDead.png" />
 	  <None Remove="Chapter18\Sinker\SinkerIcon.png" />
 	  <None Remove="Chapter18\Sinker\SinkerWorld.png" />
+	  <None Remove="Chapter19\YinYang\YangPassive.png" />
+	  <None Remove="Chapter19\YinYang\YinPassive.png" />
 	  <None Remove="Chapter20\2009\2009Dead.png" />
 	  <None Remove="Chapter20\2009\2009Icon.png" />
 	  <None Remove="Chapter20\2009\2009World.png" />
@@ -1168,6 +1170,8 @@
 	  <EmbeddedResource Include="Chapter13\Maw\VisualsWorld.png" />
 	  <EmbeddedResource Include="Chapter16\OdeToHumanity\AutodidactPassive.png" />
 	  <EmbeddedResource Include="Chapter18\Sinker\DanglerIcon.png" />
+	  <EmbeddedResource Include="Chapter19\YinYang\YangPassive.png" />
+	  <EmbeddedResource Include="Chapter19\YinYang\YinPassive.png" />
 	  <EmbeddedResource Include="Chapter20\Foxtrot\FluidDynamicsPassive.png" />
 	  <EmbeddedResource Include="Chapter21\Amalga\AmalgaDead.png" />
 	  <EmbeddedResource Include="Chapter21\Amalga\AmalgaIcon.png" />
