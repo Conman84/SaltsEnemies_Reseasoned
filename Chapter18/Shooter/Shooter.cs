@@ -51,7 +51,9 @@ namespace SaltsEnemies_Reseasoned
             AbilitySO ability = bonus.GenerateEnemyAbility(true).ability;
             sniper._extraAbility.ability = ability;
 
-            skeleton.AddPassives(new BasePassiveAbilitySO[] { sniper });
+            //skeleton.AddPassives(new BasePassiveAbilitySO[] { sniper });
+
+            BaseCombatTargettingSO selfTop = TargettingSelf_NotSlot.Create();
 
             //coward
             IsFrontTargetCondition front = ScriptableObject.CreateInstance<IsFrontTargetCondition>();
@@ -59,40 +61,60 @@ namespace SaltsEnemies_Reseasoned
             Ability coward = new Ability("Coward_A")
             {
                 Name = "Coward",
-                Description = "If there is an Opposing party member, apply 7 Shield to this enemy's position.",
-                Rarity = Rarity.GetCustomRarity("rarity5"),
+                Description = "If there is an Opposing party member, apply 7 Shield to this enemy's position.\nSummon a Skeleton Head.",
+                Rarity = Rarity.Uncommon,
                 Effects = new EffectInfo[]
                 {
                     Effects.GenerateEffect(ScriptableObject.CreateInstance<ExtraVariableForNextEffect>(), 1, Slots.Self, front),
                     Effects.GenerateEffect(BasicEffects.GetVisuals("Weep_A", false, Slots.Self), 1, Slots.Self, BasicEffects.DidThat(true)),
-                    Effects.GenerateEffect(ScriptableObject.CreateInstance<ApplyShieldSlotEffect>(), 7, Slots.Self, BasicEffects.DidThat(true, 2))
+                    Effects.GenerateEffect(ScriptableObject.CreateInstance<ApplyShieldSlotEffect>(), 7, Slots.Self, BasicEffects.DidThat(true, 2)),
+                    Effects.GenerateEffect(BasicEffects.GetVisuals("Salt/Curse", false, Slots.Self)),
+                    Effects.GenerateEffect(spawn, 1, Slots.Self),
                 },
                 Visuals = null,
                 AnimationTarget = Slots.Self,
             };
-            coward.AddIntentsToTarget(Slots.Self, IntentType_GameIDs.Field_Shield.ToString().SelfArray());
+            coward.AddIntentsToTarget(Slots.Self, ["Field_Shield"]);
+            coward.AddIntentsToTarget(selfTop, ["Other_Spawn"]);
+
+            AnimationVisualsByTargetEffect notif = ScriptableObject.CreateInstance<AnimationVisualsByTargetEffect>();
+            notif._visuals = CustomVisuals.GetVisuals("Salt/Notif");
 
             //opportunist
             Ability opportunist = new Ability("Opportunist_A")
             {
                 Name = "Opportunist",
-                Description = "If there is an Opposing party member, apply 4 Shield on the Left and Right enemy positions and move Left or Right.",
-                Rarity = Rarity.GetCustomRarity("rarity5"),
+                Description = "If there is an Opposing party member, apply 4 Shield on the Left and Right enemy positions and move Left or Right.\nSummon a Skeleton Head.",
+                Rarity = Rarity.Uncommon,
                 Effects = new EffectInfo[]
                 {
                     Effects.GenerateEffect(ScriptableObject.CreateInstance<ExtraVariableForNextEffect>(), 1, Slots.Self, front),
-                    Effects.GenerateEffect(BasicEffects.GetVisuals("Salt/Notif", false, Slots.Self), 1, Slots.Self, BasicEffects.DidThat(true)),
+                    Effects.GenerateEffect(notif, 1, Slots.Self, BasicEffects.DidThat(true)),
                     Effects.GenerateEffect(ScriptableObject.CreateInstance<ApplyShieldSlotEffect>(), 4, Slots.Sides, BasicEffects.DidThat(true, 2)),
-                    Effects.GenerateEffect(CasterSubActionEffect.Create(new EffectInfo[]
-                    {
-                        Effects.GenerateEffect(ScriptableObject.CreateInstance<SwapToSidesEffect>(), 1, Slots.Self),
-                    }), 1, Slots.Self, BasicEffects.DidThat(true, 3)),
+                    Effects.GenerateEffect(ScriptableObject.CreateInstance<SwapToSidesEffect>(), 1, Slots.Self, BasicEffects.DidThat(true, 3)),
+                    Effects.GenerateEffect(BasicEffects.GetVisuals("Salt/Curse", false, Slots.Self)),
+                    Effects.GenerateEffect(spawn, 1, Slots.Self),
                 },
                 Visuals = null,
                 AnimationTarget = Slots.Self,
             };
             opportunist.AddIntentsToTarget(Slots.Sides, IntentType_GameIDs.Field_Shield.ToString().SelfArray());
-            opportunist.AddIntentsToTarget(Slots.Self, IntentType_GameIDs.Swap_Sides.ToString().SelfArray());
+            opportunist.AddIntentsToTarget(Slots.Self, ["Swap_Sides"]);
+            opportunist.AddIntentsToTarget(selfTop, ["Other_Spawn"]);
+
+            Ability sneak = new Ability("Sneak", "Sk_Sneak_A");
+            sneak.Description = "Deal a Painful amount of damage to the Opposing party member and move them Left or Right.\nSummon a Skeleton Head.";
+            sneak.Rarity = Rarity.GetCustomRarity("rarity5");
+            sneak.Effects = [
+                Effects.GenerateEffect(ScriptableObject.CreateInstance<DamageEffect>(), 5, Slots.Front),
+                Effects.GenerateEffect(ScriptableObject.CreateInstance<SwapToSidesEffect>(), 1, Slots.Front),
+                Effects.GenerateEffect(BasicEffects.GetVisuals("Salt/Curse", false, Slots.Self)),
+                Effects.GenerateEffect(spawn, 1, Slots.Self),
+                ];
+            sneak.Visuals = Visuals.Bash;
+            sneak.AnimationTarget = Slots.Front;
+            sneak.AddIntentsToTarget(Slots.Front, ["Damage_3_6", "Swap_Sides"]);
+            sneak.AddIntentsToTarget(selfTop, ["Other_Spawn"]);
 
             //bash
             EnemyAbilityInfo bash = new EnemyAbilityInfo()
@@ -106,7 +128,7 @@ namespace SaltsEnemies_Reseasoned
             {
                 coward.GenerateEnemyAbility(true),
                 opportunist.GenerateEnemyAbility(true),
-                bash
+                sneak.GenerateEnemyAbility(true),
             });
             skeleton.AddEnemy(true, true);
             skeleton.enemy.AddToSynodPool();

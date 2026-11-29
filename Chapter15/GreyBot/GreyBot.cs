@@ -18,6 +18,7 @@ namespace SaltsEnemies_Reseasoned
                 CombatSprite = ResourceLoader.LoadSprite("GreyBotIcon.png"),
                 OverworldAliveSprite = ResourceLoader.LoadSprite("GreyBotWorld.png", new Vector2(0.5f, 0f), 32),
                 OverworldDeadSprite = ResourceLoader.LoadSprite("GreyBotDead.png", new Vector2(0.5f, 0f), 32),
+                Priority = Priority.VeryFast,
                 DamageSound = "event:/Hawthorne/Surround/GreyBotHit",
                 DeathSound = "event:/Hawthorne/Surround/GreyBotDie",
             };
@@ -67,40 +68,48 @@ namespace SaltsEnemies_Reseasoned
                 Effects.GenerateEffect(ScriptableObject.CreateInstance<DamageEffect>(), 7, Slots.Front),
                 ];
 
-            grey.AddPassives(new BasePassiveAbilitySO[] { cctv, BotGeneral.Pillar, eradicate });
+            grey.AddPassives(new BasePassiveAbilitySO[] { cctv, BotGeneral.Pillar });
 
             IsFrontTargetCondition hasFront = ScriptableObject.CreateInstance<IsFrontTargetCondition>();
             hasFront.returnTrue = true;
+            DamageEffect damage = ScriptableObject.CreateInstance<DamageEffect>();
 
             Ability huntsman = new Ability("Huntsman", "Huntsman_A");
-            huntsman.Description = "Move 1 space towards the closest party member. \nIf there is an Opposing party member, inflict 1 Constricted on their position.";
+            huntsman.Description = "\nDeal an Agonizing amount of damage to the Opposing party member.\nMove 1 space towards the closest party member. If there is an Opposing party member, inflict 1 Constricted on their position.";
             huntsman.Rarity = Rarity.GetCustomRarity("rarity5");
-            huntsman.Effects = new EffectInfo[2];
-            huntsman.Effects[0] = Effects.GenerateEffect(ScriptableObject.CreateInstance<MoveTowardsNearestEnemyEffect>(), 1, Slots.Self);
-            huntsman.Effects[1] = Effects.GenerateEffect(ScriptableObject.CreateInstance<ApplyConstrictedSlotEffect>(), 1, Slots.Front, hasFront);
+            huntsman.Effects = new EffectInfo[3];
+            huntsman.Effects[0] = Effects.GenerateEffect(damage, 7, Slots.Front),
+            huntsman.Effects[1] = Effects.GenerateEffect(ScriptableObject.CreateInstance<MoveTowardsNearestEnemyEffect>(), 1, Slots.Self);
+            huntsman.Effects[2] = Effects.GenerateEffect(ScriptableObject.CreateInstance<ApplyConstrictedSlotEffect>(), 1, Slots.Front, hasFront);
+            huntsman.AddIntentsToTarget(Slots.Front, ["Damage_7_10"]);
             huntsman.AddIntentsToTarget(Slots.Self, IntentType_GameIDs.Swap_Sides.ToString().SelfArray());
             huntsman.AddIntentsToTarget(Slots.Front, IntentType_GameIDs.Field_Constricted.ToString().SelfArray());
             huntsman.Visuals = CustomVisuals.GetVisuals("Salt/Reload");
-            huntsman.AnimationTarget = Slots.Self;
+            huntsman.AnimationTarget = Slots.Front;
 
             Ability rush = new Ability("Blind Rush", "BlindRush_A");
-            rush.Description = "Move all the way to the Left or to the Right.";
+            rush.Description = "Deal an Agonizing amount of damage to the Opposing party member.\nMove all the way to the Left or to the Right.";
             rush.Rarity = Rarity.GetCustomRarity("rarity5");
-            rush.Effects = Effects.GenerateEffect(ScriptableObject.CreateInstance<MoveAllTheWayOneSideEffect>(), 1, Slots.Self).SelfArray();
+            rush.Effects = [
+                Effects.GenerateEffect(damage, 7, Slots.Front),
+                Effects.GenerateEffect(ScriptableObject.CreateInstance<MoveAllTheWayOneSideEffect>(), 1, Slots.Self)
+                ];
+            rush.AddIntentsToTarget(Slots.Front, ["Damage_7_10"]);
             rush.AddIntentsToTarget(Slots.Self, IntentType_GameIDs.Swap_Sides.ToString().SelfArray());
             rush.Visuals = CustomVisuals.GetVisuals("Salt/Class");
-            rush.AnimationTarget = Slots.Self;
+            rush.AnimationTarget = Slots.Front;
 
-            SweepersHandler.Setup();
+            //SweepersHandler.Setup();
             Ability sweepers = new Ability("Sweepers", "CCTV_Sweepers_A");
-            sweepers.Description = "Move Left or Right at the end of the Player's turn.";
+            sweepers.Description = "Move Left or Right, then deal an Agonizing amount of damage to the Opposing party member.";
             sweepers.Rarity = Rarity.CreateAndAddCustomRarityToPool("sweepers4", 4);
-            sweepers.Priority = Priority.ExtremelyFast;
-            sweepers.Effects = new EffectInfo[0];
-            //sweepers.Effects[0] = Effects.GenerateEffect(ScriptableObject.CreateInstance<DamageEffect>(), 2, Slots.Front);
-            //sweepers.Effects[1] = Effects.GenerateEffect(ScriptableObject.CreateInstance<SwapToSidesEffect>(), 1, Slots.Self);
+            sweepers.Effects = new EffectInfo[3];
+            sweepers.Effects[0] = Effects.GenerateEffect(ScriptableObject.CreateInstance<SwapToSidesEffect>(), 1, Slots.Self);
+            sweepers.Effects[1] = Effects.GenerateEffect(BasicEffects.GetVisuals("Salt/Gunshot", false, Slots.Front));
+            sweepers.Effects[2] = Effects.GenerateEffect(damage, 7, Slots.Front);
             //sweepers.AddIntentsToTarget(Slots.Front, IntentType_GameIDs.Damage_1_2.ToString().SelfArray());
             sweepers.AddIntentsToTarget(Slots.Self, IntentType_GameIDs.Swap_Sides.ToString().SelfArray());
+            sweepers.AddIntentsToTarget(Slots.Front, ["Damage_7_10"]);
             // sweepers.Visuals = CustomVisuals.GetVisuals("Salt/Gunshot");
             sweepers.Visuals = null;
             sweepers.AnimationTarget = Slots.Front;
