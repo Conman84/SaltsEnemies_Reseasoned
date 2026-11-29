@@ -372,27 +372,27 @@ namespace SaltEnemies_Reseasoned
                             //update timeline ids
                             List<int> turns_removed = [];
 
-                            for (int i = stats.timeline.Round.Count - 1; i >= stats.timeline.CurrentTurn; i--)
+                            for (int index = stats.timeline.Round.Count - 1; index >= stats.timeline.CurrentTurn; index--)
                             {
-                                if (stats.timeline.Round[i].isPlayer) continue;
+                                if (stats.timeline.Round[index].isPlayer) continue;
 
-                                if (stats.timeline.Round[i].turnUnit == enemy)
+                                if (stats.timeline.Round[index].turnUnit == enemy)
                                 {
-                                    if (stats.timeline.Round[i].abilitySlot == i)
+                                    if (stats.timeline.Round[index].abilitySlot == index)
                                     {
-                                        stats.timeline.Round.RemoveAt(i);
+                                        stats.timeline.Round.RemoveAt(index);
                                         enemy.TurnsInTimeline--;
-                                        turns_removed.Add(i);
+                                        turns_removed.Add(index);
                                     }
-                                    else if (stats.timeline.Round[i].abilitySlot > i)
+                                    else if (stats.timeline.Round[index].abilitySlot > index)
                                     {
-                                        TurnInfo turn = stats.timeline.Round[i];
+                                        TurnInfo turn = stats.timeline.Round[index];
                                         turn.abilitySlot -= 1;
-                                        stats.timeline.Round[i] = turn;
+                                        stats.timeline.Round[index] = turn;
 
-                                        TimelineInfo timeline = stats.combatUI._TimelineHandler.TimelineSlotInfo[i];
+                                        TimelineInfo timeline = stats.combatUI._TimelineHandler.TimelineSlotInfo[index];
                                         timeline.abilitySlotID = turn.abilitySlot;
-                                        stats.combatUI._TimelineHandler.TimelineSlotInfo[i] = timeline;
+                                        stats.combatUI._TimelineHandler.TimelineSlotInfo[index] = timeline;
                                     }
                                 }
                             }

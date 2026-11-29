@@ -78,7 +78,7 @@ namespace SaltsEnemies_Reseasoned
             huntsman.Description = "\nDeal an Agonizing amount of damage to the Opposing party member.\nMove 1 space towards the closest party member. If there is an Opposing party member, inflict 1 Constricted on their position.";
             huntsman.Rarity = Rarity.GetCustomRarity("rarity5");
             huntsman.Effects = new EffectInfo[3];
-            huntsman.Effects[0] = Effects.GenerateEffect(damage, 7, Slots.Front),
+            huntsman.Effects[0] = Effects.GenerateEffect(damage, 7, Slots.Front);
             huntsman.Effects[1] = Effects.GenerateEffect(ScriptableObject.CreateInstance<MoveTowardsNearestEnemyEffect>(), 1, Slots.Self);
             huntsman.Effects[2] = Effects.GenerateEffect(ScriptableObject.CreateInstance<ApplyConstrictedSlotEffect>(), 1, Slots.Front, hasFront);
             huntsman.AddIntentsToTarget(Slots.Front, ["Damage_7_10"]);
