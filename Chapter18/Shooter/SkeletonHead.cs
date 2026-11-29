@@ -14,7 +14,7 @@ namespace SaltsEnemies_Reseasoned
         {
             Enemy template = new Enemy("Skeleton Head", "SkeletonHead_EN")
             {
-                Health = 15,
+                Health = 11,
                 HealthColor = Pigments.Red,
                 CombatSprite = ResourceLoader.LoadSprite("HeadIcon.png"),
                 OverworldAliveSprite = ResourceLoader.LoadSprite("HeadWorld.png", new Vector2(0.5f, 0f), 32),

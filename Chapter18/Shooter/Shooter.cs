@@ -63,7 +63,7 @@ namespace SaltsEnemies_Reseasoned
             escape.conditions = [];
             escape.effects = [Effects.GenerateEffect(ScriptableObject.CreateInstance<MoveToRandomEmptyTileEffect>(), 1, Slots.Self)];
 
-            skeleton.AddPassives(new BasePassiveAbilitySO[] { escape });
+            skeleton.AddPassives(new BasePassiveAbilitySO[] { escape });//consider forgetful or something
 
             BaseCombatTargettingSO selfTop = TargettingSelf_NotSlot.Create();
 
@@ -116,7 +116,7 @@ namespace SaltsEnemies_Reseasoned
 
             Ability sneak = new Ability("Sneak", "Sk_Sneak_A");
             sneak.Description = "Deal a Painful amount of damage to the Opposing party member and move them Left or Right.\nSummon a Skeleton Head.";
-            sneak.Rarity = Rarity.GetCustomRarity("rarity5");
+            sneak.Rarity = Rarity.CreateAndAddCustomRarityToPool("shooter_low", 3);
             sneak.Effects = [
                 Effects.GenerateEffect(ScriptableObject.CreateInstance<DamageEffect>(), 5, Slots.Front),
                 Effects.GenerateEffect(ScriptableObject.CreateInstance<SwapToSidesEffect>(), 1, Slots.Front),
