@@ -51,7 +51,19 @@ namespace SaltsEnemies_Reseasoned
             AbilitySO ability = bonus.GenerateEnemyAbility(true).ability;
             sniper._extraAbility.ability = ability;
 
-            //skeleton.AddPassives(new BasePassiveAbilitySO[] { sniper });
+            //diviner
+            PerformEffectPassiveAbility escape = ScriptableObject.CreateInstance<PerformEffectPassiveAbility>();
+            escape.name = "Diviner_PA";
+            escape._passiveName = "Diviner";
+            escape.passiveIcon = ResourceLoader.LoadSprite("DivinerPassive.png");
+            escape.m_PassiveID = "Diviner_PA";
+            escape._enemyDescription = "On being directly damaged, even if the damage was fatal, move to a random unoccupied position if possible.";
+            escape._characterDescription = escape._enemyDescription;
+            escape._triggerOn = [TriggerCalls.OnDirectDamaged];
+            escape.conditions = [];
+            escape.effects = [Effects.GenerateEffect(ScriptableObject.CreateInstance<MoveToRandomEmptyTileEffect>(), 1, Slots.Self)];
+
+            skeleton.AddPassives(new BasePassiveAbilitySO[] { escape });
 
             BaseCombatTargettingSO selfTop = TargettingSelf_NotSlot.Create();
 

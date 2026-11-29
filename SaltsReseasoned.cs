@@ -640,6 +640,7 @@ namespace SaltsEnemies_Reseasoned
             AddPassivesToGlossary.AddPassive(ResourceLoader.LoadSprite("LonelyIcon.png"), "Lonely", "On any ally moving, dying, fleeing, or spawning, if this unit is not next to another ally attempt to move until it is next to one, unless there are no other allied units in combat.");
             AddPassivesToGlossary.AddPassive(ResourceLoader.LoadSprite("DivisibleIcon.png"), "Divisible", "On taking any damage, if there is available space split into 2 copies of this unit with half the health.");
             AddPassivesToGlossary.AddPassive(ResourceLoader.LoadSprite("PunisherPassive.png"), "Punisher", "On moving, a certain amount of Pale comes for the Opposing target. \nIf they already had over 100 Pale, it takes them.");
+            AddPassivesToGlossary.AddPassive(ResourceLoader.LoadSprite("DivinerPassive.png"), "Diviner", "On being directly damaged, even if the damage was fatal, move to a random unoccupied position if possible.");
 
             //CH19
             AddPassivesToGlossary.AddPassive(ResourceLoader.LoadSprite("YinPassive.png"), "Dualism", "At the end of the timeline, transform this enemy.");
@@ -663,7 +664,6 @@ namespace SaltsEnemies_Reseasoned
             AddPassivesToGlossary.AddPassive(ResourceLoader.LoadSprite("MimicPassive.png"), "33", "On entering combat, gain Focus.");
             AddPassivesToGlossary.AddPassive(ResourceLoader.LoadSprite("ProductionPassive.png"), "Production", "On any infantile enemy being damaged, spawn a specific enemy.");
             AddPassivesToGlossary.AddPassive(ResourceLoader.LoadSprite("AnnouncementPassive.png"), "Announcement", "Upon being removed from combat by any means, including dying or fleeing, inflict a slew of Negative Status Effects on the Opposing target.");
-            AddPassivesToGlossary.AddPassive(ResourceLoader.LoadSprite("DivinerPassive.png"), "Diviner", "On being directly damaged, even if the damage was fatal, move to a random unoccupied position if possible.");
 
             //CH22
             AddPassivesToGlossary.AddPassive(ResourceLoader.LoadSprite("LovelyPassive.png"), "Lovely", "This enemy will use all of its abilities every round.");
