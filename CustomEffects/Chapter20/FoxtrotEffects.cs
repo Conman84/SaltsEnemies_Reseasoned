@@ -166,7 +166,7 @@ namespace SaltEnemies_Reseasoned
                 if (caster.TryRemovePassiveAbility(passives[i].m_PassiveID))
                 {
                     exitAmount++;
-                    CombatManager.Instance.AddUIAction(new ShowPassiveInformationUIAction(caster.ID, false, passives[i]._passiveName + " Removed", passives[i].passiveIcon));
+                    CombatManager.Instance.AddUIAction(new ShowPassiveInformationUIAction(caster.ID, caster.IsUnitCharacter, passives[i]._passiveName + " Removed", passives[i].passiveIcon));
                 }
             }
 

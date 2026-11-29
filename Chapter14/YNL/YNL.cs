@@ -74,15 +74,16 @@ namespace SaltsEnemies_Reseasoned
 
             Ability bins = new Ability("YNL_Procedure_A");
             bins.Name = "Procedure";
-            bins.Description = "Move to the Left or Right. Deal an Agonizing amount of damage to the Opposing party member.";
+            bins.Description = "Move to the Left or Right. Deal an Agonizing amount of damage to the Opposing party member and remove all Passives from them.";
             bins.Effects = new EffectInfo[]
             {
                 Effects.GenerateEffect(ScriptableObject.CreateInstance<SwapToSidesEffect>(), 1, Slots.Self),
                 Effects.GenerateEffect(BasicEffects.GetVisuals("Absolve_1_A", true, Slots.Front)),
                 Effects.GenerateEffect(ScriptableObject.CreateInstance<DamageEffect>(), 7, Slots.Front),
+                Effects.GenerateEffect(ScriptableObject.CreateInstance<TargetAllPassivesRemovedRemovedEffect>(), 1, Slots.Front)
             };
             bins.AddIntentsToTarget(Slots.Self, [IntentType_GameIDs.Swap_Sides.ToString()]);
-            bins.AddIntentsToTarget(Slots.Front, [IntentType_GameIDs.Damage_7_10.ToString()]);
+            bins.AddIntentsToTarget(Slots.Front, [IntentType_GameIDs.Damage_7_10.ToString(), "Misc"]);
             bins.Visuals = null;
             bins.AnimationTarget = Slots.Self;
             bins.Priority = Priority.Slow;

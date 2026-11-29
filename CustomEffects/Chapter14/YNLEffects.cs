@@ -301,4 +301,37 @@ namespace SaltEnemies_Reseasoned
             return true;
         }
     }
+    public class TargetAllPassivesRemovedRemovedEffect : EffectSO
+    {
+        public override bool PerformEffect(CombatStats stats, IUnit caster, TargetSlotInfo[] targets, bool areTargetSlots, int entryVariable, out int exitAmount)
+        {
+            exitAmount = 0;
+
+            foreach (TargetSlotInfo target in targets)
+            {
+                if (!target.HasUnit) continue;
+                int num = 0;
+
+                List<BasePassiveAbilitySO> passives = [];
+                if (target.Unit is CharacterCombat chara) passives = [.. chara.PassiveAbilities];
+                if (target.Unit is EnemyCombat enemy) passives = [.. enemy.PassiveAbilities];
+
+                for (int i = 0; i < passives.Count; i++)
+                {
+                    if (target.Unit.TryRemovePassiveAbility(passives[i].m_PassiveID))
+                    {
+                        num++;
+                    }
+                }
+
+                if (num > 0)
+                {
+                    CombatManager.Instance.AddUIAction(new ShowPassiveInformationUIAction(target.Unit.ID, target.Unit.IsUnitCharacter, "All Passives Removed"));
+                    exitAmount += num;
+                }
+            }
+
+            return exitAmount > 0;
+        }
+    }
 }
