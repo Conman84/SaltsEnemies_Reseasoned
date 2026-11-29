@@ -103,7 +103,7 @@ namespace SaltsEnemies_Reseasoned
                 Effects.GenerateEffect(ScriptableObject.CreateInstance<QueueProcedureEffect>(), 1, Slots.Self),
                 ];
 
-            lobotomy.AddPassives(new BasePassiveAbilitySO[] { point, Passives.Constricting });
+            lobotomy.AddPassives(new BasePassiveAbilitySO[] { eradicate, Passives.Constricting });
 
             //shocks
             Ability shock = new Ability("ShockTherapy_A")
