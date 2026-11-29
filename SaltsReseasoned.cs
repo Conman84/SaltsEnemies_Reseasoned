@@ -565,6 +565,7 @@ namespace SaltsEnemies_Reseasoned
             AddPassivesToGlossary.AddPassive(ResourceLoader.LoadSprite("CodaIcon.png"), "Coda", "On death, apply 3 Dodge, 3 Haste, and 3 Power to all allies.");
             AddPassivesToGlossary.AddPassive(ResourceLoader.LoadSprite("sigilPassive.png"), "Sigil", "At the start of each turn, reset this unit's Sigil.");
             AddPassivesToGlossary.AddPassive(ResourceLoader.LoadSprite("WarningPassive.png"), "Warning", "On receiving direct damage, increase all Negative Status and Field Effects on the Opposing targets.");
+            AddPassivesToGlossary.AddPassive(ResourceLoader.LoadSprite("BacklashPassive.png"), "Backlash", "On taking direct damage, apply Shield to this unit's position for the amount of damage taken.");
             AddPassivesToGlossary.AddPassive(ResourceLoader.LoadSprite("ParanoidSpeed.png"), "Acceleration", "If the opponent's portion of the turn takes longer than 60 seconds, inflict Entropy to all opponents.");
 
             //CH9
@@ -617,6 +618,7 @@ namespace SaltsEnemies_Reseasoned
             //CH15
             AddPassivesToGlossary.AddPassive(ResourceLoader.LoadSprite("PillarPassive.png"), "Pillar", "On death, randomize the health color of all allies sharing this unit's health color.");
             AddPassivesToGlossary.AddPassive(ResourceLoader.LoadSprite("CCTVPassive.png"), "C.C.T.V.", "On any opponent manually moving or using an ability, move 1 space closer to them.");
+            //AddPassivesToGlossary.AddPassive(ResourceLoader.LoadSprite("EradicatePassive.png"), "Eradicate", "At the end of the Player's turn, deal damage to the Opposing party member position.");
             AddPassivesToGlossary.AddPassive(ResourceLoader.LoadSprite("StainedPassive.png"), "Stained", "At the end of each round, transform into a random 'color enemy' of this unit's health color.");
 
             //CH16
@@ -640,7 +642,7 @@ namespace SaltsEnemies_Reseasoned
             AddPassivesToGlossary.AddPassive(ResourceLoader.LoadSprite("PunisherPassive.png"), "Punisher", "On moving, a certain amount of Pale comes for the Opposing target. \nIf they already had over 100 Pale, it takes them.");
 
             //CH19
-            AddPassivesToGlossary.AddPassive(ResourceLoader.LoadSprite("BacklashPassive.png"), "Backlash", "On taking direct damage, apply Shield to this unit's position for the amount of damage taken.");
+            AddPassivesToGlossary.AddPassive(ResourceLoader.LoadSprite("YinPassive.png"), "Dualism", "At the end of the timeline, transform this enemy.");
             AddPassivesToGlossary.AddPassive(ResourceLoader.LoadSprite("TraitorPassive.png"), "Traitor", "On receiving damage from an ally, deal a Painful amount of damage to the Opposing position.\nOn receiving damage from an opponent, deal a Little damage to the Left and Right allies.");
             AddPassivesToGlossary.AddPassive(ResourceLoader.LoadSprite("MelancholyPassive.png"), "Melancholy", "On taking direct damage, apply 1 Left on this unit and the Opposing position.");
             AddPassivesToGlossary.AddPassive(ResourceLoader.LoadSprite("GluttonyPassive.png"), "Gluttony", "On receiving direct damage, move Left and deal a Painful amount of damage to the Opposing position.");

@@ -52,6 +52,21 @@ namespace SaltsEnemies_Reseasoned
             AbilitySO ability = bonus.GenerateEnemyAbility(true).ability;
             cannon._extraAbility.ability = ability;
 
+            PerformEffectPassiveAbility eradicate = ScriptableObject.CreateInstance<PerformEffectPassiveAbility>();
+            eradicate.name = "Eradicate_7_PA";
+            eradicate._passiveName = "Eradicate (7)";
+            eradicate.m_PassiveID = "Eradicate_PA";
+            eradicate.passiveIcon = ResourceLoader.LoadSprite("EradicatePassive.png");
+            eradicate._characterDescription = "IDFK";
+            eradicate._enemyDescription = "At the end of the Player's turn, deal an Agonizing amount of damage to the Opposing party member position.";
+            eradicate.doesPassiveTriggerInformationPanel = true;
+            eradicate._triggerOn = [TriggerCalls.OnPlayerTurnEnd_ForEnemy];
+            eradicate.conditions = [];
+            eradicate.effects = [
+                Effects.GenerateEffect(BasicEffects.GetVisuals("Salt/Cannon", false, Slots.Front)),
+                Effects.GenerateEffect(ScriptableObject.CreateInstance<DamageEffect>(), 7, Slots.Front),
+                ];
+
             grey.AddPassives(new BasePassiveAbilitySO[] { cctv, BotGeneral.Pillar, cannon });
 
             IsFrontTargetCondition hasFront = ScriptableObject.CreateInstance<IsFrontTargetCondition>();
