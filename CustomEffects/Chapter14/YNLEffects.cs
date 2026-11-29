@@ -268,4 +268,37 @@ namespace SaltEnemies_Reseasoned
             return exitAmount > 0;
         }
     }
+    public class QueueProcedureEffect : EffectSO
+    {
+        public override bool PerformEffect(CombatStats stats, IUnit caster, TargetSlotInfo[] targets, bool areTargetSlots, int entryVariable, out int exitAmount)
+        {
+            exitAmount = 0;
+            if (caster is EnemyCombat enemy)
+            {
+                stats.timeline.AddExtraEnemyTurns(new List<EnemyCombat>() { enemy }, new List<int>() { enemy.GetLastAbilityIDFromName("YNL_Procedure_A") });
+            }
+            return true;
+        }
+    }
+    public class FrontDoesntExistEffectorCondition : EffectorConditionSO
+    {
+        public override bool MeetCondition(IEffectorChecks effector, object args)
+        {
+            if (effector.IsUnitCharacter)
+            {
+                for (int i = effector.SlotID; i < effector.SlotID + (effector as IUnit).Size; i++)
+                {
+                    if (CombatManager.Instance._stats.combatSlots.EnemySlots[i].HasUnit) return false;
+                }
+            }
+            else
+            {
+                for (int i = effector.SlotID; i < effector.SlotID + (effector as IUnit).Size; i++)
+                {
+                    if (CombatManager.Instance._stats.combatSlots.CharacterSlots[i].HasUnit) return false;
+                }
+            }
+            return true;
+        }
+    }
 }

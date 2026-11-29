@@ -61,6 +61,7 @@ namespace SaltsEnemies_Reseasoned
             Ability bonus = new Ability("Appointment_A");
             bonus.Name = "Appointment";
             bonus.Description = "If there is no Opposing party member, queue \"Procedure\" as an additional action next turn.";
+            bonus.Rarity = Rarity.Impossible;
             bonus.Effects = new EffectInfo[3];
             bonus.Effects[0] = Effects.GenerateEffect(ScriptableObject.CreateInstance<IsUnitEffect>(), 1, Slots.Front);
             bonus.Effects[1] = Effects.GenerateEffect(BasicEffects.GetVisuals("Weep_A", false, Slots.Self), 1, Slots.Front, BasicEffects.DidThat(false));
@@ -71,7 +72,7 @@ namespace SaltsEnemies_Reseasoned
             bonus.AnimationTarget = Slots.Front;
             point._extraAbility.ability = bonus.GenerateEnemyAbility(true).ability;
 
-            Ability bins = new Ability("Procedure_A");
+            Ability bins = new Ability("YNL_Procedure_A");
             bins.Name = "Procedure";
             bins.Description = "Move to the Left or Right. Deal an Agonizing amount of damage to the Opposing party member.";
             bins.Effects = new EffectInfo[]
@@ -87,6 +88,20 @@ namespace SaltsEnemies_Reseasoned
             bins.Priority = Priority.Slow;
             point._secondExtraAbility.ability = bins.GenerateEnemyAbility(true).ability;
 
+            PerformEffectPassiveAbility eradicate = ScriptableObject.CreateInstance<PerformEffectPassiveAbility>();
+            eradicate.name = "Eradicate_Procedure_PA";
+            eradicate._passiveName = "Procedure";
+            eradicate.m_PassiveID = "Eradicate_PA";
+            eradicate.passiveIcon = ResourceLoader.LoadSprite("EradicatePassive.png");
+            eradicate._characterDescription = "IDFK";
+            eradicate._enemyDescription = "At the end of the Player's turn, if there is no Opposing party member queue the ability \"Procedure.\"";
+            eradicate.doesPassiveTriggerInformationPanel = true;
+            eradicate._triggerOn = [TriggerCalls.OnPlayerTurnEnd_ForEnemy];
+            eradicate.conditions = [ScriptableObject.CreateInstance<FrontDoesntExistEffectorCondition>()];
+            eradicate.effects = [
+                Effects.GenerateEffect(BasicEffects.GetVisuals("Weep_A", false, Slots.Front), 0, null),
+                Effects.GenerateEffect(ScriptableObject.CreateInstance<QueueProcedureEffect>(), 1, Slots.Self),
+                ];
 
             lobotomy.AddPassives(new BasePassiveAbilitySO[] { point, Passives.Constricting });
 
@@ -147,7 +162,8 @@ namespace SaltsEnemies_Reseasoned
             {
                 shock.GenerateEnemyAbility(true),
                 illuminate.GenerateEnemyAbility(true),
-                Replace.GenerateEnemyAbility(true)
+                Replace.GenerateEnemyAbility(true),
+                bins.GenerateEnemyAbility(true),
             });
             lobotomy.AddEnemy(true, true);
             lobotomy.enemy.AddToSynodPool();
