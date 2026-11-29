@@ -1,6 +1,8 @@
 ﻿using BrutalAPI;
+using SaltsEnemies_Reseasoned;
 using System;
 using UnityEngine;
+using static UnityEngine.UI.CanvasScaler;
 
 namespace SaltEnemies_Reseasoned
 {
@@ -149,6 +151,42 @@ namespace SaltEnemies_Reseasoned
             exitAmount = 0;
             CombatManager.Instance.AddUIAction(new ShowPassiveInformationUIAction(caster.ID, caster.IsUnitCharacter, "C.C.T.V.", ResourceLoader.LoadSprite("CCTVPassive.png")));
             return true;
+        }
+    }
+
+    public static class SweepersHandler
+    {
+        public static EffectInfo[] effects = [Effects.GenerateEffect(ScriptableObject.CreateInstance<SwapToSidesEffect>(), 1, Slots.Self)];
+        public static void Setup()
+        {
+            TurnStarter.AddAction(OnPlayerTurnEnd_Sweepers, false);
+        }
+        public static void OnPlayerTurnEnd_Sweepers()
+        {
+            CombatStats stats = CombatManager.Instance._stats;
+            for (int i = stats.timeline.CurrentTurn; i < stats.timeline.Round.Count; i++)
+            {
+                if (stats.timeline.Round[i].turnUnit is EnemyCombat enemy)
+                {
+                    CombatAbility ability = enemy.Abilities[stats.timeline.Round[i].abilitySlot];
+                    if (ability != null && ability.ability.name == "CCTV_Sweepers_A")
+                    {
+                        //perform the ability
+                        TargetSlotInfo[] anim_targets = Slots.Self.GetTargets(stats.combatSlots, enemy.SlotID, enemy.IsUnitCharacter);
+                        CombatManager.Instance.AddUIAction(new PlayAbilityAnimationNoCasterAction(CustomVisuals.GetVisuals("Salt/Gunshot"), anim_targets));
+                        CombatManager.Instance.ProcessImmediateAction(new ImmediateEffectAction(effects, enemy));
+
+                        stats.timeline.Round.RemoveAt(i);
+                        enemy.TurnsInTimeline--;
+
+                        CombatManager.Instance.AddUIAction(new RemoveSlotTimelineUIAction([i]));
+                        CombatManager.Instance.AddUIAction(new UpdateTimelinePointerUIAction(stats.timeline.CurrentTurn));
+
+                        OnPlayerTurnEnd_Sweepers();
+                        return;
+                    }
+                }
+            }
         }
     }
 }

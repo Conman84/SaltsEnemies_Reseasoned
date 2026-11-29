@@ -53,7 +53,7 @@ namespace SaltsEnemies_Reseasoned
             cannon._extraAbility.ability = ability;
 
             PerformEffectPassiveAbility eradicate = ScriptableObject.CreateInstance<PerformEffectPassiveAbility>();
-            eradicate.name = "Eradicate_7_PA";
+            eradicate.name = "Eradicate_Damage_7_PA";
             eradicate._passiveName = "Eradicate (7)";
             eradicate.m_PassiveID = "Eradicate_PA";
             eradicate.passiveIcon = ResourceLoader.LoadSprite("EradicatePassive.png");
@@ -67,7 +67,7 @@ namespace SaltsEnemies_Reseasoned
                 Effects.GenerateEffect(ScriptableObject.CreateInstance<DamageEffect>(), 7, Slots.Front),
                 ];
 
-            grey.AddPassives(new BasePassiveAbilitySO[] { cctv, BotGeneral.Pillar, cannon });
+            grey.AddPassives(new BasePassiveAbilitySO[] { cctv, BotGeneral.Pillar, eradicate });
 
             IsFrontTargetCondition hasFront = ScriptableObject.CreateInstance<IsFrontTargetCondition>();
             hasFront.returnTrue = true;
@@ -91,16 +91,18 @@ namespace SaltsEnemies_Reseasoned
             rush.Visuals = CustomVisuals.GetVisuals("Salt/Class");
             rush.AnimationTarget = Slots.Self;
 
-            Ability sweepers = new Ability("Sweepers", "Sweepers_A");
-            sweepers.Description = "Deal a Little of damage to the Opposing party member.\nMove Left or Right.";
+            SweepersHandler.Setup();
+            Ability sweepers = new Ability("Sweepers", "CCTV_Sweepers_A");
+            sweepers.Description = "Move Left or Right at the end of the Player's turn.";
             sweepers.Rarity = Rarity.CreateAndAddCustomRarityToPool("sweepers4", 4);
-            sweepers.Priority = Priority.VeryFast;
-            sweepers.Effects = new EffectInfo[2];
-            sweepers.Effects[0] = Effects.GenerateEffect(ScriptableObject.CreateInstance<DamageEffect>(), 2, Slots.Front);
-            sweepers.Effects[1] = Effects.GenerateEffect(ScriptableObject.CreateInstance<SwapToSidesEffect>(), 1, Slots.Self);
-            sweepers.AddIntentsToTarget(Slots.Front, IntentType_GameIDs.Damage_1_2.ToString().SelfArray());
+            sweepers.Priority = Priority.ExtremelyFast;
+            sweepers.Effects = new EffectInfo[0];
+            //sweepers.Effects[0] = Effects.GenerateEffect(ScriptableObject.CreateInstance<DamageEffect>(), 2, Slots.Front);
+            //sweepers.Effects[1] = Effects.GenerateEffect(ScriptableObject.CreateInstance<SwapToSidesEffect>(), 1, Slots.Self);
+            //sweepers.AddIntentsToTarget(Slots.Front, IntentType_GameIDs.Damage_1_2.ToString().SelfArray());
             sweepers.AddIntentsToTarget(Slots.Self, IntentType_GameIDs.Swap_Sides.ToString().SelfArray());
-            sweepers.Visuals = CustomVisuals.GetVisuals("Salt/Gunshot");
+            // sweepers.Visuals = CustomVisuals.GetVisuals("Salt/Gunshot");
+            sweepers.Visuals = null;
             sweepers.AnimationTarget = Slots.Front;
 
             //ADD ENEMY
