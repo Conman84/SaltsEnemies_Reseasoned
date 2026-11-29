@@ -112,10 +112,10 @@ namespace SaltsEnemies_Reseasoned
             //ADD ENEMY
             slave.AddEnemyAbilities(new EnemyAbilityInfo[]
             {
-                sac.GenerateEnemyAbility(true),
                 flavor.GenerateEnemyAbility(true),
-                fam.GenerateEnemyAbility(true),
                 oca.GenerateEnemyAbility(true),
+                fam.GenerateEnemyAbility(true),
+                sac.GenerateEnemyAbility(true),
             });
             slave.SilentAddEnemy(true, true);
             slave.enemy.AddToSynodPool();
