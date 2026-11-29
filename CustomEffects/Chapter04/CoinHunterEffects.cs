@@ -27,15 +27,18 @@ namespace SaltEnemies_Reseasoned
 
             if (self.Run.PlayerCurrency >= 60 && self.Run.CurrentZoneDB.ZoneName == ZoneNames_GameIDs.Orpheum.ToString() && !self.Run.inGameData.GetBoolData(InRunData))
             {
-                RunZoneData runZoneData = self.Run.zoneData[self.Run.CurrentZoneID];
-                ZoneDataBaseSO zoneDataBaseSO = runZoneData.LoadZoneDB();
-                if (zoneDataBaseSO is ZoneBGDataBaseSO zone)
+                if (self.HardMode && Gatekeeper.AllowEnemy("CoinHunter_EN") && !enteredCombat)
                 {
-                    zone._zoneData = runZoneData;
-                    zone.GenerateSpecificEnemyCard("hard", Orph.H.Shiny.Hard);
-                }
+                    RunZoneData runZoneData = self.Run.zoneData[self.Run.CurrentZoneID];
+                    ZoneDataBaseSO zoneDataBaseSO = runZoneData.LoadZoneDB();
+                    if (zoneDataBaseSO is ZoneBGDataBaseSO zone)
+                    {
+                        zone._zoneData = runZoneData;
+                        zone.GenerateSpecificEnemyCard("hard", Orph.H.Shiny.Hard);
+                    }
 
-                self.Run.inGameData.SetBoolData(InRunData, true);
+                    self.Run.inGameData.SetBoolData(InRunData, true);
+                }
             }
 
             return ret;
