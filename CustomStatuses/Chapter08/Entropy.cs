@@ -152,7 +152,7 @@ namespace SaltEnemies_Reseasoned
             }
             public override IEnumerator Execute(CombatStats stats)
             {
-                if (sender is IUnit && (sender as IUnit).IsAlive && (sender as IUnit).CurrentHealth > 0)
+                if (sender is IUnit && (sender as IUnit).IsAlive && (sender as IUnit).CurrentHealth > 0 && (sender as IUnit).GetStatusAmount(Entropy.StatusID, true) > 0)
                 {
                     (sender as IUnit).Damage(1, null, DeathType_GameIDs.None.ToString(), -1, false, false, true, Entropy.DamageType);
                     self.ReduceDuration(holder, sender as IStatusEffector);
