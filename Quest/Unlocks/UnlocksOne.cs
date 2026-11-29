@@ -532,7 +532,7 @@ namespace SaltsEnemies_Reseasoned
             ExtraAbility_Wearable_SMS add_cat = ScriptableObject.CreateInstance<ExtraAbility_Wearable_SMS>();
             add_cat._extraAbility = cat.GenerateCharacterAbility(true);
 
-            ((Passives.Construct as Connection_PerformEffectPassiveAbility).connectionEffects[1].effect as CasterAddRandomExtraAbilityEffect)._extraData.Add(add_cat);
+            //((Passives.Construct as Connection_PerformEffectPassiveAbility).connectionEffects[1].effect as CasterAddRandomExtraAbilityEffect)._extraData.Add(add_cat);
 
             PerformEffect_Item lunar = new PerformEffect_Item("Salt_LunarCharm_SW", [Effects.GenerateEffect(ScriptableObject.CreateInstance<CasterRemoveItemExtraAbilityEffect>())]);
             lunar.Name = "Lunar Charm";
