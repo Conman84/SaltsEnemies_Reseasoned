@@ -372,7 +372,7 @@ namespace SaltEnemies_Reseasoned
                             //update timeline ids
                             List<int> turns_removed = [];
 
-                            for (int index = stats.timeline.Round.Count - 1; index >= stats.timeline.CurrentTurn; index--)
+                            for (int index = stats.timeline.Round.Count - 1; index > stats.timeline.CurrentTurn; index--)
                             {
                                 if (stats.timeline.Round[index].isPlayer) continue;
 

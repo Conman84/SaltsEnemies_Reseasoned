@@ -95,7 +95,7 @@ namespace SaltsEnemies_Reseasoned
                 Effects.GenerateEffect(ScriptableObject.CreateInstance<MoveAllTheWayOneSideEffect>(), 1, Slots.Self)
                 ];
             rush.AddIntentsToTarget(Slots.Front, ["Damage_7_10"]);
-            rush.AddIntentsToTarget(Slots.Self, IntentType_GameIDs.Swap_Sides.ToString().SelfArray());
+            rush.AddIntentsToTarget(Slots.Self, IntentType_GameIDs.Swap_Mass.ToString().SelfArray());
             rush.Visuals = CustomVisuals.GetVisuals("Salt/Class");
             rush.AnimationTarget = Slots.Front;
 
