@@ -76,7 +76,7 @@ namespace SaltsEnemies_Reseasoned
 
             Ability huntsman = new Ability("Huntsman", "Huntsman_A");
             huntsman.Description = "\nDeal an Agonizing amount of damage to the Opposing party member.\nMove 1 space towards the closest party member. If there is an Opposing party member, inflict 1 Constricted on their position.";
-            huntsman.Rarity = Rarity.GetCustomRarity("rarity5");
+            huntsman.Rarity = Rarity.Common;
             huntsman.Effects = new EffectInfo[3];
             huntsman.Effects[0] = Effects.GenerateEffect(damage, 7, Slots.Front);
             huntsman.Effects[1] = Effects.GenerateEffect(ScriptableObject.CreateInstance<MoveTowardsNearestEnemyEffect>(), 1, Slots.Self);
@@ -89,7 +89,7 @@ namespace SaltsEnemies_Reseasoned
 
             Ability rush = new Ability("Blind Rush", "BlindRush_A");
             rush.Description = "Deal an Agonizing amount of damage to the Opposing party member.\nMove all the way to the Left or to the Right.";
-            rush.Rarity = Rarity.GetCustomRarity("rarity5");
+            rush.Rarity = Rarity.Common;
             rush.Effects = [
                 Effects.GenerateEffect(damage, 7, Slots.Front),
                 Effects.GenerateEffect(ScriptableObject.CreateInstance<MoveAllTheWayOneSideEffect>(), 1, Slots.Self)
@@ -102,7 +102,7 @@ namespace SaltsEnemies_Reseasoned
             //SweepersHandler.Setup();
             Ability sweepers = new Ability("Sweepers", "CCTV_Sweepers_A");
             sweepers.Description = "Move Left or Right, then deal an Agonizing amount of damage to the Opposing party member.";
-            sweepers.Rarity = Rarity.CreateAndAddCustomRarityToPool("sweepers4", 4);
+            sweepers.Rarity = Rarity.Uncommon;
             sweepers.Effects = new EffectInfo[3];
             sweepers.Effects[0] = Effects.GenerateEffect(ScriptableObject.CreateInstance<SwapToSidesEffect>(), 1, Slots.Self);
             sweepers.Effects[1] = Effects.GenerateEffect(BasicEffects.GetVisuals("Salt/Gunshot", false, Slots.Front));
@@ -145,7 +145,7 @@ namespace SaltsEnemies_Reseasoned
             {
                 Name = "Post-Postular",
                 Description = "Lose this ability and Gain \"Construct\" as a passive.",
-                Rarity = Rarity.CreateAndAddCustomRarityToPool("Auditory3", 3),
+                Rarity = Rarity.GetCustomRarity("rarity5"),
                 Priority = Priority.Slow,
                 Effects = new EffectInfo[]
                 {
