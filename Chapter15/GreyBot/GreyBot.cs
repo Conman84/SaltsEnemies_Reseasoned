@@ -144,11 +144,12 @@ namespace SaltsEnemies_Reseasoned
             Ability postular = new Ability("Bot_PostPostular_A")
             {
                 Name = "Post-Postular",
-                Description = "Lose this ability and Gain \"Construct\" as a passive.",
+                Description = "Gain 10 Shield.\nLose this ability and Gain \"Construct\" as a passive.",
                 Rarity = Rarity.GetCustomRarity("rarity5"),
                 Priority = Priority.Slow,
                 Effects = new EffectInfo[]
                 {
+                    Effects.GenerateEffect(ScriptableObject.CreateInstance<ApplyShieldSlotEffect>(), 10, Slots.Self),
                             Effects.GenerateEffect(pop_post, 1, Slots.Self),
                             Effects.GenerateEffect(reroll, 1, Slots.Self),
                             Effects.GenerateEffect(gain, 1, Slots.Self),
@@ -156,7 +157,7 @@ namespace SaltsEnemies_Reseasoned
                 Visuals = CustomVisuals.GetVisuals("Salt/Pop"),
                 AnimationTarget = TargettingBySameHealthColor.Create(true, false),
             };
-            postular.AddIntentsToTarget(Slots.Self, [IntentType_GameIDs.PA_Construct.ToString()]);
+            postular.AddIntentsToTarget(Slots.Self, ["Field_Shield", IntentType_GameIDs.PA_Construct.ToString()]);
 
             //ADD ENEMY
             grey.AddEnemyAbilities(new EnemyAbilityInfo[]

@@ -102,11 +102,12 @@ namespace SaltsEnemies_Reseasoned
             Ability postular = new Ability("Bot_Postular_A")
             {
                 Name = "Postular",
-                Description = "Inflict 2 Pimples on all enemies with this enemy's health color.\nIf all enemies have Pimples, lose this ability and gain \"Construct\" as a passive.",
+                Description = "Gain 6 Shield and Inflict 2 Pimples on all enemies with this enemy's health color.\nIf all enemies have Pimples, lose this ability and gain \"Construct\" as a passive.",
                 Rarity = Rarity.GetCustomRarity("rarity5"),
                 Priority = Priority.Slow,
                 Effects = new EffectInfo[]
                 {
+                    Effects.GenerateEffect(ScriptableObject.CreateInstance<ApplyShieldSlotEffect>(), 6, Slots.Self),
                             Effects.GenerateEffect(ScriptableObject.CreateInstance<ApplyPimplesEffect>(), 2, TargettingBySameHealthColor.Create(true, false)),
                             Effects.GenerateEffect(BasicEffects.Empty, 1, Slots.Self, ScriptableObject.CreateInstance<AllAlliesPimplesEffectCondition>()),
                             Effects.GenerateEffect(pop_post, 1, Slots.Self, BasicEffects.DidThat(true)),
@@ -117,6 +118,7 @@ namespace SaltsEnemies_Reseasoned
                 Visuals = CustomVisuals.GetVisuals("Salt/Pop"),
                 AnimationTarget = TargettingBySameHealthColor.Create(true, false),
             };
+            postular.AddIntentsToTarget(Slots.Self, ["Field_Shield"]);
             postular.AddIntentsToTarget(TargettingBySameHealthColor.Create(true, false), Pimples.Intent.SelfArray());
             postular.AddIntentsToTarget(Slots.Self, [IntentType_GameIDs.PA_Construct.ToString()]);
             Middle = postular.GenerateEnemyAbility();
