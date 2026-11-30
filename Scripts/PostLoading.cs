@@ -316,6 +316,7 @@ namespace SaltEnemies_Reseasoned
             PCall(Teratoma_Cross.Add);
             PCall(DrippingsCrossovers.Add);
             PCall(IdiotwareCross.Add);
+            PCall(SatelliteCrossovers.Add);
 
             //fishy
             PCall(Fishy_ShoreAndOrph_First.Add);
