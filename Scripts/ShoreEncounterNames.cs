@@ -403,8 +403,7 @@ namespace SaltsEnemies_Reseasoned
             //freakyfoes
             public static class Comber
             {
-                public static string Med => "FF_Zone01_Beachcomber_MediumBundle";
-                public static string Hard => "FF_Zone01_Beachcomber_HardBundle";
+                public static string Hard => "FF_Beachcomber_HardBundle";
             }
             public static class Wnoch
             {
@@ -420,6 +419,12 @@ namespace SaltsEnemies_Reseasoned
                 public static string Easy => "FF_Misnomer_EasyBundle";
 
                 public static string Med => "FF_Misnomer_MediumBundle";
+            }
+            public static class Satellite
+            {
+                public static string Medium => "FF_Satellite_MediumBundle";
+
+                public static string Hard => "FF_Satellite_HardBundle";
             }
 
             //mythos
