@@ -115,7 +115,7 @@ namespace SaltsEnemies_Reseasoned
             hard.SimpleAddGroup(1, "Stoplight_EN", 1, "Panopticon_EN", 2, "InHisImage_EN");
 
             med = new AddTo(Garden.H.GreyBot.Med);
-            med.AddRandomGroup(Bots.Grey, "Panopticon_EN", "Panopticon_EN", "Romantic_EN");
+            med.AddRandomGroup(Bots.Grey, "Panopticon_EN", "Panopticon_EN", "Surrogate_EN");
 
             med = new AddTo(Garden.H.Ode.Med);
             med.AddRandomGroup("OdeToHumanity_EN", "Panopticon_EN", "Panopticon_EN");
