@@ -56,7 +56,7 @@ namespace SaltsEnemies_Reseasoned
 
             Ability snype = new Ability("Snype", "Snype_A");
             snype.Description = "Might deal a Painful amount of damage to the Far Far Left and Far Far Right party members.";
-            snype.Rarity = Rarity.Common;
+            snype.Rarity = Rarity.Uncommon;
             snype.Effects = [Effects.GenerateEffect(ChanceZeroDamageEffect.Create(0.5f), 4, Slots.SlotTarget([-3, 3], false))];
             snype.AddIntentsToTarget(Slots.SlotTarget([-3, 3], false), ["Misc_Hidden", "Damage_3_6"]);
             snype.Visuals = CustomVisuals.GetVisuals("Salt/Gunshot");
@@ -73,11 +73,27 @@ namespace SaltsEnemies_Reseasoned
             bander.AnimationTarget = Slots.Self;
             bander.Visuals = CustomVisuals.GetVisuals("Salt/Whisper");
 
+            Ability frimble = new Ability("Frimble", "Frimble_A");
+            frimble.Description = "If this enemy is not Opposing a party member, move Left or Right and deal a Painful amount of damage to the Opposing party member.";
+            frimble.Rarity = Rarity.Uncommon;
+            frimble.Effects = [
+                Effects.GenerateEffect(ScriptableObject.CreateInstance<HasUnitEffect>(), 1, Slots.Front),
+                Effects.GenerateEffect(ScriptableObject.CreateInstance<SwapToSidesEffect>(), 1, Slots.Self, BasicEffects.DidThat(true)),
+                Effects.GenerateEffect(BasicEffects.GetVisuals("Talons_A", false, Slots.Front), 0, null, BasicEffects.DidThat(true, 2)),
+                Effects.GenerateEffect(ScriptableObject.CreateInstance<DamageEffect>(), 4, Slots.Front, BasicEffects.DidThat(true, 3)),
+                ];
+            frimble.AddIntentsToTarget(Slots.Front, ["Misc_Hidden"]);
+            frimble.AddIntentsToTarget(Slots.Self, ["Swap_Sides"]);
+            frimble.AddIntentsToTarget(Slots.Front, ["Damage_3_6"]);
+            frimble.AnimationTarget = Slots.Self;
+            frimble.Visuals = null;
+
             //ADD ENEMY
             jabber.AddEnemyAbilities(new EnemyAbilityInfo[]
             {
                 snype.GenerateEnemyAbility(true),
-                bander.GenerateEnemyAbility(true)
+                bander.GenerateEnemyAbility(true),
+                frimble.GenerateEnemyAbility(true),
             });
             jabber.SilentAddEnemy(true, true);
             jabber.enemy.AddToSynodPool();
