@@ -44,65 +44,87 @@ namespace SaltsEnemies_Reseasoned
 
             //nylon
             PerformEffectPassiveAbility nylon = ScriptableObject.CreateInstance<PerformEffectPassiveAbility>();
-            nylon._passiveName = "Nylon (3)";
+            nylon._passiveName = "Nylon (1)";
             nylon.m_PassiveID = "Nylon_PA";
-            nylon.name = "Nylon_3_PA";
+            nylon.name = "Nylon_1_PA";
             nylon.passiveIcon = ResourceLoader.LoadSprite("NylonPassive.png");
-            nylon._enemyDescription = "On being directly damaged, spill a lot of Slip on the Opposing position.";
+            nylon._enemyDescription = "On being directly damaged, spill Slip on the Opposing position.";
             nylon._characterDescription = nylon._enemyDescription;
             nylon.doesPassiveTriggerInformationPanel = false;
-            nylon.effects = Effects.GenerateEffect(CasterRootActionEffect.Create([Effects.GenerateEffect(ScriptableObject.CreateInstance<NylonPassiveEffect>()), Effects.GenerateEffect(ScriptableObject.CreateInstance<ApplySlipSlotEffect>(), 3, Slots.Front)]), 1, Slots.Self).SelfArray();
+            nylon.effects = Effects.GenerateEffect(CasterRootActionEffect.Create([Effects.GenerateEffect(ScriptableObject.CreateInstance<NylonPassiveEffect>(), 1), Effects.GenerateEffect(ScriptableObject.CreateInstance<ApplySlipSlotEffect>(), 1, Slots.Front)]), 1, Slots.Self).SelfArray();
             nylon._triggerOn = [TriggerCalls.OnDirectDamaged];
             //nylon.AddToPassiveDatabase();
-            KillCommand.EvilPassives.Add(nylon);
 
-            boat.AddPassives(new BasePassiveAbilitySO[] { nylon, knock });
+            //WARNING
+            PerformEffectPassiveAbility warn = ScriptableObject.CreateInstance<PerformEffectPassiveAbility>();
+            warn._passiveName = "Warning";
+            warn.m_PassiveID = "Tank_Warning_PA";
+            warn.name = "Warn_1_Size";
+            warn.passiveIcon = ResourceLoader.LoadSprite("WarningPassive.png");
+            warn._enemyDescription = "On receiving direct damage, increase all Negative Status and Field Effects on the Opposing party member.";
+            warn._characterDescription = "On receiving direct damage, increase all Negative Status and Field Effects on the Opposing enemy.";
+            warn.doesPassiveTriggerInformationPanel = true;
+            warn.effects = new EffectInfo[] { Effects.GenerateEffect(ScriptableObject.CreateInstance<IncreaseStatusEffectsEffect>(), 1, Slots.Front) };
+            warn._triggerOn = new TriggerCalls[1] { TriggerCalls.OnDirectDamaged };
+            warn.conditions = Passives.Slippery.conditions;
+
+            boat.AddPassives(new BasePassiveAbilitySO[] { warn, nylon });
 
             //windy day
             Ability windy = new Ability("WindyDay_A")
             {
                 Name = "Windy Day",
-                Description = "Move to the Left or Right. Spill Slip on this enemy's position.",
+                Description = "Spill a lot of Slip on this position.\nMove Left or Right.",
+                Priority = Priority.Fast,
                 Rarity = Rarity.GetCustomRarity("rarity5"),
                 Effects = new EffectInfo[]
                 {
-                    Effects.GenerateEffect(ScriptableObject.CreateInstance<SwapToSidesEffect>(), 2, Slots.Self),
-                    Effects.GenerateEffect(ScriptableObject.CreateInstance<ApplySlipSlotEffect>(), 2, Slots.Self)
+                    Effects.GenerateEffect(ScriptableObject.CreateInstance<ApplySlipSlotEffect>(), 3, Slots.Self),
+                    Effects.GenerateEffect(ScriptableObject.CreateInstance<SwapToSidesEffect>(), 1, Slots.Self),
                 },
                 Visuals = CustomVisuals.GetVisuals("Salt/Swirl"),
                 AnimationTarget = Slots.Self,
             };
-            windy.AddIntentsToTarget(Slots.Self, [IntentType_GameIDs.Swap_Sides.ToString(), Slip.Intent]);
+            windy.AddIntentsToTarget(Slots.Self, [Slip.Intent, "Swap_Sides"]);
 
             //drift
             Ability drift = new Ability("Adrift_A")
             {
                 Name = "Adrift",
-                Description = "Spill Slip on the Left and Right party member positions.",
+                Description = "Spill Slip on the Left and Right party member positions.\nDeal Almost No damage to the Opposing party member and move them Left or Right.",
                 Rarity = windy.Rarity,
+                Priority = Priority.Slow,
                 Effects = new EffectInfo[]
                 {
-                    Effects.GenerateEffect(ScriptableObject.CreateInstance<ApplySlipSlotEffect>(), 2, Slots.LeftRight),
+                    Effects.GenerateEffect(ScriptableObject.CreateInstance<ApplySlipSlotEffect>(), 1, Slots.LeftRight),
+                    Effects.GenerateEffect(BasicEffects.GetVisuals("Salt/Wheel", false, Slots.Front)),
+                    Effects.GenerateEffect(ScriptableObject.CreateInstance<DamageEffect>(), 1, Slots.Front),
+                    Effects.GenerateEffect(ScriptableObject.CreateInstance<SwapToSidesEffect>(), 1, Slots.Front)
                 },
-                Visuals = CustomVisuals.GetVisuals("Salt/Wheel"),
+                Visuals = null,
                 AnimationTarget = Slots.LeftRight,
             };
             drift.AddIntentsToTarget(Slots.LeftRight, [Slip.Intent]);
+            drift.AddIntentsToTarget(Slots.Front, ["Damage_1_2", "Swap_Sides"]);
 
             //rush
             Ability rush = new Ability("Boat_Rush_A")
             {
                 Name = "Rush",
-                Description = "Inflict 1 Left on the Left, Right, and Opposing party members.",
+                Description = "Move all the way Left or Right.\nInflict 3 Left on the Opposing party member.",
+                Priority = Priority.Fast,
                 Rarity = windy.Rarity,
                 Effects = new EffectInfo[]
                         {
-                            Effects.GenerateEffect(ScriptableObject.CreateInstance<ApplyLeftEffect>(), 1, Slots.FrontLeftRight),
+                            Effects.GenerateEffect(ScriptableObject.CreateInstance<MoveAllTheWayOneSideEffect>(), 1, Slots.Self),
+                            Effects.GenerateEffect(BasicEffects.GetVisuals("Salt/Shatter", false, Slots.Front)),
+                            Effects.GenerateEffect(ScriptableObject.CreateInstance<ApplyLeftEffect>(), 3, Slots.Front),
                         },
-                Visuals = CustomVisuals.GetVisuals("Salt/Shatter"),
+                Visuals = null,
                 AnimationTarget = Slots.FrontLeftRight,
             };
-            rush.AddIntentsToTarget(Slots.FrontLeftRight, [Left.Intent]);
+            rush.AddIntentsToTarget(Slots.Self, ["Swap_Mass"]);
+            rush.AddIntentsToTarget(Slots.Front, [Left.Intent]);
 
             //ADD ENEMY
             boat.AddEnemyAbilities(new EnemyAbilityInfo[]
