@@ -55,36 +55,48 @@ namespace SaltsEnemies_Reseasoned
             jabber.AddPassives(new BasePassiveAbilitySO[] { observer });
 
             Ability snype = new Ability("Snype", "Snype_A");
-            snype.Description = "Might deal a Painful amount of damage to the Far Far Left and Far Far Right party members.";
+            snype.Description = "Might deal a Painful amount of damage to the Far Far Left and Far Far Right party members.\nMove the Left party member Right.";
             snype.Rarity = Rarity.Uncommon;
-            snype.Effects = [Effects.GenerateEffect(ChanceZeroDamageEffect.Create(0.5f), 4, Slots.SlotTarget([-3, 3], false))];
+            snype.Effects = [
+                Effects.GenerateEffect(ChanceZeroDamageEffect.Create(0.5f), 4, Slots.SlotTarget([-3, 3], false)),
+                Effects.GenerateEffect(BasicEffects.GetVisuals("Slap_A", true, Slots.Left)),
+                Effects.GenerateEffect(BasicEffects.GoRight, 1, Slots.Left)
+                ];
             snype.AddIntentsToTarget(Slots.SlotTarget([-3, 3], false), ["Misc_Hidden", "Damage_3_6"]);
+            snype.AddIntentsToTarget(Slots.Left, ["Swap_Right"]);
             snype.Visuals = CustomVisuals.GetVisuals("Salt/Gunshot");
             snype.AnimationTarget = Slots.SlotTarget([-3, 3], false);
 
             Ability bander = new Ability("Bander", "Bander_A");
-            bander.Description = "Focus this enemy.\nGain 2 Dodge.";
+            bander.Description = "Focus this enemy and gain 2 Dodge.\nMove the Right party member Left.";
             bander.Rarity = Rarity.GetCustomRarity("rarity5");
             bander.Effects = [
                 Effects.GenerateEffect(ScriptableObject.CreateInstance<ApplyFocusedEffect>(), 1, Slots.Self),
                 Effects.GenerateEffect(ScriptableObject.CreateInstance<ApplyDodgeEffect>(), 2, Slots.Self),
+                Effects.GenerateEffect(BasicEffects.GetVisuals("Slap_A", true, Slots.Right)),
+                Effects.GenerateEffect(BasicEffects.GoLeft, 1, Slots.Right),
                 ];
             bander.AddIntentsToTarget(Slots.Self, ["Status_Focused", Dodge.Intent]);
+            bander.AddIntentsToTarget(Slots.Right, ["Swap_Left"]);
             bander.AnimationTarget = Slots.Self;
             bander.Visuals = CustomVisuals.GetVisuals("Salt/Whisper");
 
             Ability frimble = new Ability("Frimble", "Frimble_A");
-            frimble.Description = "If this enemy is not Opposing a party member, move Left or Right and deal a Painful amount of damage to the Opposing party member.";
+            frimble.Description = "If this enemy is not Opposing a party member, move Left or Right and deal a Painful amount of damage to the Opposing party member.\nHeal and Curse this enemy.";
             frimble.Rarity = Rarity.Uncommon;
             frimble.Effects = [
                 Effects.GenerateEffect(ScriptableObject.CreateInstance<HasUnitEffect>(), 1, Slots.Front),
                 Effects.GenerateEffect(ScriptableObject.CreateInstance<SwapToSidesEffect>(), 1, Slots.Self, BasicEffects.DidThat(true)),
                 Effects.GenerateEffect(BasicEffects.GetVisuals("Talons_A", false, Slots.Front), 0, null, BasicEffects.DidThat(true, 2)),
                 Effects.GenerateEffect(ScriptableObject.CreateInstance<DamageEffect>(), 4, Slots.Front, BasicEffects.DidThat(true, 3)),
+                Effects.GenerateEffect(BasicEffects.GetVisuals("Entrenched_1_A", true, Slots.Self), 0, null, BasicEffects.DidThat(false, 4)),
+                Effects.GenerateEffect(ScriptableObject.CreateInstance<HealEffect>(), 8, Slots.Self),
+                Effects.GenerateEffect(ScriptableObject.CreateInstance<ApplyCursedEffect>(), 1, Slots.Self),
                 ];
             frimble.AddIntentsToTarget(Slots.Front, ["Misc_Hidden"]);
             frimble.AddIntentsToTarget(Slots.Self, ["Swap_Sides"]);
             frimble.AddIntentsToTarget(Slots.Front, ["Damage_3_6"]);
+            frimble.AddIntentsToTarget(Slots.Self, ["Heal_5_10", "Status_Cursed"]);
             frimble.AnimationTarget = Slots.Self;
             frimble.Visuals = null;
 
