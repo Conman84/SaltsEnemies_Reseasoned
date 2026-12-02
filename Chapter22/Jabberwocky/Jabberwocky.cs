@@ -55,15 +55,12 @@ namespace SaltsEnemies_Reseasoned
             jabber.AddPassives(new BasePassiveAbilitySO[] { observer });
 
             Ability snype = new Ability("Snype", "Snype_A");
-            snype.Description = "Might deal a Painful amount of damage to the Far Far Left and Far Far Right party members.\nMove the Left party member Right.";
+            snype.Description = "Might deal a Painful amount of damage to the Far Far Left and Far Far Right party members.";
             snype.Rarity = Rarity.Uncommon;
             snype.Effects = [
                 Effects.GenerateEffect(ChanceZeroDamageEffect.Create(0.5f), 4, Slots.SlotTarget([-3, 3], false)),
-                Effects.GenerateEffect(BasicEffects.GetVisuals("Slap_A", true, Slots.Left)),
-                Effects.GenerateEffect(BasicEffects.GoRight, 1, Slots.Left)
                 ];
             snype.AddIntentsToTarget(Slots.SlotTarget([-3, 3], false), ["Misc_Hidden", "Damage_3_6"]);
-            snype.AddIntentsToTarget(Slots.Left, ["Swap_Right"]);
             snype.Visuals = CustomVisuals.GetVisuals("Salt/Gunshot");
             snype.AnimationTarget = Slots.SlotTarget([-3, 3], false);
 
