@@ -22,6 +22,12 @@ namespace SaltEnemies_Reseasoned
             med.AddRandomGroup("Chiito_EN", "Bullet_EN", "MudLung_EN", "MudLung_EN");
             med.AddRandomGroup("Chiito_EN", "LockJaw_EN", "Waltz_EN", "Waltz_EN");
             med.AddRandomGroup("Chiito_EN", "Wavebreaker_EN", "Wall_EN", "Wall_EN");
+            med.AddRandomGroup("Chiito_EN", "VoiceTrumpet_EN", "VoiceTrumpet_EN");
+            med.AddRandomGroup("Chiito_EN", "Waltz_EN", "Waltz_EN", "Waltz_EN");
+            med.AddRandomGroup("Chiito_EN", "Hauntling_EN", "MudLung_EN", "MudLung_EN");
+            med.AddRandomGroup("Chiito_EN", "Papereater_EN", Jumble.Yellow, Jumble.Red);
+            med.AddRandomGroup("Chiito_EN", "Papereater_EN", Jumble.Unstable, Jumble.Red);
+            med.AddRandomGroup("Chiito_EN", "Jabberwocky_EN", "Wringle_EN");
 
             med = new AddTo(Shore.H.Zucchini.Med);
             med.AddRandomGroup(Enemies.Zucchini, "Chiito_EN", "LostSheep_EN");
@@ -38,6 +44,19 @@ namespace SaltEnemies_Reseasoned
             hard = new AddTo(Shore.H.Comber.Hard);
             hard.AddRandomGroup("Beachcomber_EN", "Chiito_EN");
             hard.AddRandomGroup("Beachcomber_EN", "Chiito_EN", "LostSheep_EN");
+
+            med = new AddTo(Shore.H.Penguin.Med);
+            med.AddRandomGroup(Enemies.Penguin, "Chiito_EN", "Wringle_EN");
+
+            hard = new AddTo(Shore.H.Penguin.Hard);
+            hard.AddRandomGroup(Enemies.Penguin, "Chiito_EN", "VoiceTrumpet_EN", "VoiceTrumpet_EN");
+
+            hard = new AddTo(Shore.H.Clown.Hard);
+            hard.AddRandomGroup("Clown_EN", "Chiito_EN");
+
+            hard = new AddTo(Shore.H.Amalga.Hard);
+            hard.AddRandomGroup("33_EN", "Wall_EN", "Wall_EN", "Chiito_EN");
+            hard.AddRandomGroup("33_EN", "Chiito_EN", "Chiito_EN", "Skyloft_EN");
         }
     }
 }
