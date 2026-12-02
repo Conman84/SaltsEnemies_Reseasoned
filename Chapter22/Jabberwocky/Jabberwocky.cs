@@ -78,7 +78,7 @@ namespace SaltsEnemies_Reseasoned
             bander.AnimationTarget = Slots.Self;
             bander.Visuals = CustomVisuals.GetVisuals("Salt/Whisper");
 
-            Ability frimble = new Ability("Frimble", "Frimble_A");
+            Ability frimble = new Ability("Frumious", "Frimble_A");
             frimble.Description = "If this enemy is not Opposing a party member, move Left or Right and deal a Painful amount of damage to the Opposing party member.\nHeal and Curse this enemy.";
             frimble.Rarity = Rarity.Uncommon;
             frimble.Effects = [
