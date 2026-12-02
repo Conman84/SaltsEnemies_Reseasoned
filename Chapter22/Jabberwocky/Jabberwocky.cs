@@ -86,10 +86,10 @@ namespace SaltsEnemies_Reseasoned
             frimble.Rarity = Rarity.Uncommon;
             frimble.Effects = [
                 Effects.GenerateEffect(ScriptableObject.CreateInstance<HasUnitEffect>(), 1, Slots.Front),
-                Effects.GenerateEffect(ScriptableObject.CreateInstance<SwapToSidesEffect>(), 1, Slots.Self, BasicEffects.DidThat(true)),
-                Effects.GenerateEffect(BasicEffects.GetVisuals("Talons_A", false, Slots.Front), 0, null, BasicEffects.DidThat(true, 2)),
-                Effects.GenerateEffect(ScriptableObject.CreateInstance<DamageEffect>(), 4, Slots.Front, BasicEffects.DidThat(true, 3)),
-                Effects.GenerateEffect(BasicEffects.GetVisuals("Entrenched_1_A", true, Slots.Self), 0, null, BasicEffects.DidThat(false, 4)),
+                Effects.GenerateEffect(ScriptableObject.CreateInstance<SwapToSidesEffect>(), 1, Slots.Self, BasicEffects.DidThat(false)),
+                Effects.GenerateEffect(BasicEffects.GetVisuals("Talons_A", false, Slots.Front), 0, null, BasicEffects.DidThat(false, 2)),
+                Effects.GenerateEffect(ScriptableObject.CreateInstance<DamageEffect>(), 4, Slots.Front, BasicEffects.DidThat(false, 3)),
+                Effects.GenerateEffect(BasicEffects.GetVisuals("Entrenched_1_A", true, Slots.Self), 0, null, BasicEffects.DidThat(true, 4)),
                 Effects.GenerateEffect(ScriptableObject.CreateInstance<HealEffect>(), 8, Slots.Self),
                 Effects.GenerateEffect(ScriptableObject.CreateInstance<ApplyCursedEffect>(), 1, Slots.Self),
                 ];
