@@ -325,6 +325,7 @@ namespace SaltEnemies_Reseasoned
             //mass everything dump
             PCall(MiscCrossovers.Add);
             PCall(Chapter27Crossover.Add);
+            PCall(ChiitoCrossoversRecovery.Add);
 
             //IT.
             PCall(OrphCrossovers.Gizo);

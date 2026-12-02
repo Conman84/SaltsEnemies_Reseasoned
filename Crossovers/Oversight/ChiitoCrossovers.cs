@@ -34,6 +34,10 @@ namespace SaltEnemies_Reseasoned
 
             hard = new AddTo(Shore.H.Satellite.Hard);
             hard.AddRandomGroup("Satellite_EN", "Chiito_EN", "LittleBeak_EN");
+
+            hard = new AddTo(Shore.H.Comber.Hard);
+            hard.AddRandomGroup("Beachcomber_EN", "Chiito_EN");
+            hard.AddRandomGroup("Beachcomber_EN", "Chiito_EN", "LostSheep_EN");
         }
     }
 }
