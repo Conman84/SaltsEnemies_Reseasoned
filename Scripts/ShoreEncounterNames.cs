@@ -422,7 +422,7 @@ namespace SaltsEnemies_Reseasoned
             }
             public static class Satellite
             {
-                public static string Medium => "FF_Satellite_MediumBundle";
+                public static string Med => "FF_Satellite_MediumBundle";
 
                 public static string Hard => "FF_Satellite_HardBundle";
             }
