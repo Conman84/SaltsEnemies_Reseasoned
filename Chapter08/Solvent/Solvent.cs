@@ -84,7 +84,7 @@ namespace SaltsEnemies_Reseasoned
             
 
             //ADD PASSIVES
-            solvent.AddPassives(new BasePassiveAbilitySO[] { survival, fear, Passives.FleetingGenerator(5), flither, Passives.Dying });
+            solvent.AddPassives(new BasePassiveAbilitySO[] { survival, fear, Passives.FleetingGenerator(5), flither });
 
             //BLOODLETTING
             Ability bloodletting = new Ability("Salt_Bloodletting_A")
