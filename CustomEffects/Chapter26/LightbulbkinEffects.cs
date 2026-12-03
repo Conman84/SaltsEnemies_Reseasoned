@@ -66,8 +66,7 @@ namespace SaltsEnemies_Reseasoned
             else if (right.Count > left.Count) return right.ToArray();
             else
             {
-                left.AddRange(right);
-                return left.ToArray();
+                return [];
             }
         }
     }
