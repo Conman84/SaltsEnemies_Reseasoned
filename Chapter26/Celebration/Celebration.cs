@@ -46,7 +46,7 @@ namespace SaltsEnemies_Reseasoned
             Ability eidolon = new Ability("Pawsome_Eidolon_A");
             eidolon.Name = "Eidolon";
             eidolon.Description = "Deals a Barely Painful amount of damage to this enemy.";
-            eidolon.Rarity = Rarity.CreateAndAddCustomRarityToPool("pawesome20", 20);
+            eidolon.Rarity = Rarity.Common;
             eidolon.Effects = [Effects.GenerateEffect(ScriptableObject.CreateInstance<DamageEffect>(), 3, Slots.Self)];
             eidolon.AddIntentsToTarget(Slots.Self, ["Damage_3_6"]);
             eidolon.Visuals = Visuals.Slap;
@@ -55,7 +55,7 @@ namespace SaltsEnemies_Reseasoned
             Ability birthday = new Ability("Pawsome_Birthday_A");
             birthday.Name = "Birthday!";
             birthday.Description = "Deals a Lethal amount of indirect damage to this enemy.\nInflict 3 Fire on all party member positions.";
-            birthday.Rarity = Rarity.CreateAndAddCustomRarityToPool("pawsome30", 30);
+            birthday.Rarity = Rarity.CreateAndAddCustomRarityToPool("pawsome20", 20);
             birthday.Effects = [Effects.GenerateEffect(BasicEffects.Indirect, 20, Slots.Self), Effects.GenerateEffect(ScriptableObject.CreateInstance<ApplyFireSlotEffect>(), 3, Targetting.Everything(false))];
             birthday.AddIntentsToTarget(Slots.Self, ["Damage_16_20"]);
             birthday.AddIntentsToTarget(Targetting.Everything(false), ["Field_Fire"]);
