@@ -55,7 +55,7 @@ namespace SaltsEnemies_Reseasoned
             Ability birthday = new Ability("Pawsome_Birthday_A");
             birthday.Name = "Birthday!";
             birthday.Description = "Deals a Lethal amount of indirect damage to this enemy.\nInflict 3 Fire on all party member positions.";
-            birthday.Rarity = Rarity.CreateAndAddCustomRarityToPool("pawsome15", 15);
+            birthday.Rarity = Rarity.CreateAndAddCustomRarityToPool("pawsome30", 30);
             birthday.Effects = [Effects.GenerateEffect(BasicEffects.Indirect, 20, Slots.Self), Effects.GenerateEffect(ScriptableObject.CreateInstance<ApplyFireSlotEffect>(), 3, Targetting.Everything(false))];
             birthday.AddIntentsToTarget(Slots.Self, ["Damage_16_20"]);
             birthday.AddIntentsToTarget(Targetting.Everything(false), ["Field_Fire"]);
