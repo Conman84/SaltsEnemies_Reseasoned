@@ -35,6 +35,10 @@ namespace SaltsEnemies_Reseasoned
         {
             LoadedDBsHandler.InfoHolder.Run.inGameData.SetIntData("youareafuckingTROGLODITE!!!!!", 0);
         }
+        public static void Temp()
+        {
+            LoadedDBsHandler.InfoHolder.Game.SetBoolData(Solo, true);
+        }
 
         public static void Setup()
         {

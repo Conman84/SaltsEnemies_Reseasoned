@@ -403,6 +403,8 @@ namespace SaltsEnemies_Reseasoned
                     Debug.Log("CURRENT SAVE FILE SLOT NUM: " + SaveDataManager_2024.SaveSlot.ToString());
                 }
 
+                if (amount == 42) Legacy.Temp();
+
                 if (amount == 65) LoadedDBsHandler.InfoHolder.Run.inGameData.SetBoolData(ShinyHandler.InRunData, false);
 
                 if (amount == 99) Legacy.Update();
