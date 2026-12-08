@@ -74,6 +74,7 @@ namespace SaltsEnemies_Reseasoned
             if (DataManager.Secret.Contains(enemy) && !April.Custom) return false;
 
             if (enemy == "Stalker2_EN" && CurrentRuns != 2 && (!April.Custom || SaltsReseasoned.rando > 15)) return false;
+            if (enemy == "Slave_EN" && (DateTime.Now.DayOfWeek == DayOfWeek.Sunday || DateTime.Now.DayOfWeek == DayOfWeek.Saturday)) return false;
             if (enemy == "Hauntling_EN" && !April.Birthday && SaltsReseasoned.rando < 95) return false;
 
             if (!DoGatekeep) return true;
