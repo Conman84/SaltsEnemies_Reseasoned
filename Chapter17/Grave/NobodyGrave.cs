@@ -52,11 +52,11 @@ namespace SaltsEnemies_Reseasoned
             //weathering
             Ability weathering = new Ability("Weathering", "Weathering_A");
             weathering.Rarity = Rarity.GetCustomRarity("rarity5");
-            weathering.Description = "Inflict 10 Mold on this enemy's position and on the Opposing party member position.";
+            weathering.Description = "Inflict 4 Mold on this enemy's position and on the Opposing party member position.";
             weathering.Priority = Priority.Fast;
             weathering.Effects = new EffectInfo[2];
-            weathering.Effects[0] = Effects.GenerateEffect(ScriptableObject.CreateInstance<ApplyMoldFieldEffect>(), 10, Slots.Self);
-            weathering.Effects[1] = Effects.GenerateEffect(ScriptableObject.CreateInstance<ApplyMoldFieldEffect>(), 10, Slots.Front);
+            weathering.Effects[0] = Effects.GenerateEffect(ScriptableObject.CreateInstance<ApplyMoldFieldEffect>(), 4, Slots.Self);
+            weathering.Effects[1] = Effects.GenerateEffect(ScriptableObject.CreateInstance<ApplyMoldFieldEffect>(), 4, Slots.Front);
             weathering.AddIntentsToTarget(Slots.Self, Mold.Intent.SelfArray());
             weathering.AddIntentsToTarget(Slots.Front, [Mold.Intent]);
             weathering.Visuals = LoadedAssetsHandler.GetEnemyAbility("Boil_A").visuals;
@@ -65,11 +65,11 @@ namespace SaltsEnemies_Reseasoned
             //putrification
             Ability putrification = new Ability("Putrification", "Putrification_A");
             putrification.Rarity = weathering.Rarity;
-            putrification.Description = "Inflict 6 Mold to the Left and Right enemy positions. \nInflict 3 Mold on the Left and Right party member positions.";
+            putrification.Description = "Inflict 2 Mold to the Left and Right enemy positions. \nInflict 2 Mold on the Left and Right party member positions.";
             putrification.Priority = Priority.Fast;
             putrification.Effects = new EffectInfo[2];
-            putrification.Effects[0] = Effects.GenerateEffect(ScriptableObject.CreateInstance<ApplyMoldFieldEffect>(), 6, Targeting.Slot_AllySides);
-            putrification.Effects[1] = Effects.GenerateEffect(ScriptableObject.CreateInstance<ApplyMoldFieldEffect>(), 3, Targeting.Slot_OpponentSides);
+            putrification.Effects[0] = Effects.GenerateEffect(ScriptableObject.CreateInstance<ApplyMoldFieldEffect>(), 2, Targeting.Slot_AllySides);
+            putrification.Effects[1] = Effects.GenerateEffect(ScriptableObject.CreateInstance<ApplyMoldFieldEffect>(), 2, Targeting.Slot_OpponentSides);
             putrification.AddIntentsToTarget(Slots.Sides, [Mold.Intent]);
             putrification.AddIntentsToTarget(Slots.LeftRight, [Mold.Intent]);
             putrification.AddIntentsToTarget(ScriptableObject.CreateInstance<EmptyTargetting>(), [Mold.Intent, Mold.Intent]);
