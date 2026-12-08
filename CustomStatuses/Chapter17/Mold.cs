@@ -18,7 +18,7 @@ namespace SaltEnemies_Reseasoned
             SlotStatusEffectInfoSO MoldInfo = ScriptableObject.CreateInstance<SlotStatusEffectInfoSO>();
             MoldInfo.icon = ResourceLoader.LoadSprite("MoldIcon.png");
             MoldInfo._fieldName = "Mold";
-            MoldInfo._description = "While in mold, on being directly damaged or healed consume 1 pigment of this unit's health color and reduce Mold by the amount damaged or healed.\nOn using an ability while in Mold, randomize the unit's health color.";
+            MoldInfo._description = "Mold is easily trampled and reduces by 1 on receiving any damage, healing, or using an ability while in Mold.\nAt the end of the timeline, Mold generates or consumes 1 random Pigment.";
             MoldInfo._applied_SE_Event = "event:/Hawthorne/Misc4/Mold_Apply";
             MoldInfo._removed_SE_Event = LoadedDBsHandler.StatusFieldDB._StatusEffects[StatusField_GameIDs.Scars_ID.ToString()]._EffectInfo.RemovedSoundEvent;
             MoldInfo._updated_SE_Event = LoadedDBsHandler.StatusFieldDB._StatusEffects[StatusField_GameIDs.Scars_ID.ToString()]._EffectInfo.UpdatedSoundEvent;
@@ -74,29 +74,23 @@ namespace SaltEnemies_Reseasoned
         public override bool IsPositive => false;
         public override void OnSlotEffectorTriggerAttached(FieldEffect_Holder holder)
         {
-            //CombatManager.Instance.AddObserver(holder.OnEventTriggered_03, TriggerCalls.OnTurnFinished.ToString(), holder.Effector);
+            CombatManager.Instance.AddObserver(holder.OnEventTriggered_04, StarlessPassiveAbility.Call.ToString(), holder.Effector);
         }
         public override void OnSlotEffectorTriggerDettached(FieldEffect_Holder holder)
         {
-            //CombatManager.Instance.RemoveObserver(holder.OnEventTriggered_03, TriggerCalls.OnTurnFinished.ToString(), holder.Effector);
+            CombatManager.Instance.RemoveObserver(holder.OnEventTriggered_04, StarlessPassiveAbility.Call.ToString(), holder.Effector);
         }
         public override void OnTriggerAttached(FieldEffect_Holder holder, IUnit caller)
         {
-            CombatManager.Instance.AddObserver(holder.OnEventTriggered_01, TriggerCalls.OnDirectHealed.ToString(), caller);
-            CombatManager.Instance.AddObserver(holder.OnEventTriggered_01, TriggerCalls.OnDirectDamaged.ToString(), caller);
-            if (Mold.HasMoldOther(caller, holder.SlotID)) return;
-            CombatManager.Instance.AddObserver(ConsumeHealthMana, TriggerCalls.OnDirectHealed.ToString(), caller);
-            CombatManager.Instance.AddObserver(ConsumeHealthMana, TriggerCalls.OnDirectDamaged.ToString(), caller);
-            CombatManager.Instance.AddObserver(ChangeHealthColor, TriggerCalls.OnAbilityUsed.ToString(), caller);
+            CombatManager.Instance.AddObserver(holder.OnEventTriggered_03, TriggerCalls.OnHealed.ToString(), caller);
+            CombatManager.Instance.AddObserver(holder.OnEventTriggered_03, TriggerCalls.OnDamaged.ToString(), caller);
+            CombatManager.Instance.AddObserver(holder.OnEventTriggered_03, TriggerCalls.OnAbilityUsed.ToString(), caller);
         }
         public override void OnTriggerDettached(FieldEffect_Holder holder, IUnit caller)
         {
-            CombatManager.Instance.RemoveObserver(holder.OnEventTriggered_01, TriggerCalls.OnDirectHealed.ToString(), caller);
-            CombatManager.Instance.RemoveObserver(holder.OnEventTriggered_01, TriggerCalls.OnDirectDamaged.ToString(), caller);
-            if (Mold.HasMoldOther(caller, holder.SlotID)) return;
-            CombatManager.Instance.RemoveObserver(ConsumeHealthMana, TriggerCalls.OnDirectHealed.ToString(), caller);
-            CombatManager.Instance.RemoveObserver(ConsumeHealthMana, TriggerCalls.OnDirectDamaged.ToString(), caller);
-            CombatManager.Instance.RemoveObserver(ChangeHealthColor, TriggerCalls.OnAbilityUsed.ToString(), caller);
+            CombatManager.Instance.RemoveObserver(holder.OnEventTriggered_03, TriggerCalls.OnHealed.ToString(), caller);
+            CombatManager.Instance.RemoveObserver(holder.OnEventTriggered_03, TriggerCalls.OnDamaged.ToString(), caller);
+            CombatManager.Instance.RemoveObserver(holder.OnEventTriggered_03, TriggerCalls.OnAbilityUsed.ToString(), caller);
         }
         public override void OnEventCall_01(FieldEffect_Holder holder, object sender, object args)
         {
@@ -141,7 +135,7 @@ namespace SaltEnemies_Reseasoned
         }
         public override void OnEventCall_03(FieldEffect_Holder holder, object sender, object args)
         {
-            ReduceDuration(holder);
+            ReduceDurationbyAmount(holder, 1);
         }
         public override void ReduceDuration(FieldEffect_Holder holder)
         {
@@ -162,6 +156,28 @@ namespace SaltEnemies_Reseasoned
                 holder.Effector.FieldEffectValuesChanged(_FieldID, useSpecialSound: false, holder.m_ContentMain - contentMain);
             }
         }
+
+        public override void OnEventCall_04(FieldEffect_Holder holder, object sender, object args)
+        {
+            if (sender is CombatSlot caster)
+            {
+                CombatStats stats = CombatManager.Instance._stats;
+
+                Vector3 startPosition = caster.IsCharacter ? stats.combatUI._characterZone._characterBackHolders[caster.SlotID].position : stats.combatUI._enemyZone._slots[caster.SlotID].SlotPosition;
+                JumpAnimationInformation jumpInfo = new JumpAnimationInformation(caster.IsCharacter, startPosition);
+
+                int num = 0;
+                if (UnityEngine.Random.Range(0, 100) < 50)
+                {
+                    string manaConsumedSound = stats.audioController.manaConsumedSound;
+                    num = stats.MainManaBar.ConsumeRandomMana(1, jumpInfo, manaConsumedSound);
+                }
+                if (num == 0)
+                {
+                    CombatManager.Instance.AddSubAction(new MoldGenerateSubAction(jumpInfo));
+                }
+            }
+        }
     }
     public class MoldConsumeManaSubAction : CombatAction
     {
@@ -175,6 +191,50 @@ namespace SaltEnemies_Reseasoned
             JumpAnimationInformation jumpInfo = stats.GenerateUnitJumpInformation(caster.ID, caster.IsUnitCharacter);
             string manaConsumedSound = stats.audioController.manaConsumedSound;
             stats.MainManaBar.ConsumeAmountMana(caster.HealthColor, 1, jumpInfo, manaConsumedSound);
+            yield return null;
+        }
+    }
+    public class MoldTriggerSubAction : CombatAction
+    {
+        public CombatSlot caster;
+        public ManaColorSO _randomMana;
+        public MoldTriggerSubAction(CombatSlot _caster)
+        {
+            caster = _caster;
+            _randomMana = new List<ManaColorSO>() { Pigments.Red, Pigments.Blue, Pigments.Yellow, Pigments.Purple }.GetRandom();
+        }
+        public override IEnumerator Execute(CombatStats stats)
+        {
+            Vector3 startPosition = caster.IsCharacter ? stats.combatUI._characterZone._characterBackHolders[caster.SlotID].position : stats.combatUI._enemyZone._slots[caster.SlotID].SlotPosition;
+            JumpAnimationInformation jumpInfo = new JumpAnimationInformation(caster.IsCharacter, startPosition);
+
+            int num = 0;
+            if (UnityEngine.Random.Range(0, 100) < 50)
+            {
+                string manaConsumedSound = stats.audioController.manaConsumedSound;
+                num = stats.MainManaBar.ConsumeRandomMana(1, jumpInfo, manaConsumedSound);
+            }
+            if (num == 0)
+            {
+                stats.MainManaBar.AddManaAmount(_randomMana, 1, jumpInfo);
+            }
+
+            yield return null;
+        }
+    }
+    public class MoldGenerateSubAction : CombatAction
+    {
+        public JumpAnimationInformation jump;
+        public ManaColorSO _randomMana;
+        public MoldGenerateSubAction(JumpAnimationInformation _jump)
+        {
+            jump = _jump;
+            _randomMana = new List<ManaColorSO>() { Pigments.Red, Pigments.Blue, Pigments.Yellow, Pigments.Purple }.GetRandom();
+        }
+        public override IEnumerator Execute(CombatStats stats)
+        {
+            stats.MainManaBar.AddManaAmount(_randomMana, 1, jump);
+
             yield return null;
         }
     }
