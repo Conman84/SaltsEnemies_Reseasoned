@@ -229,7 +229,7 @@ namespace SaltEnemies_Reseasoned
         public MoldGenerateSubAction(JumpAnimationInformation _jump)
         {
             jump = _jump;
-            _randomMana = new List<ManaColorSO>() { Pigments.Red, Pigments.Blue, Pigments.Yellow, Pigments.Purple }.GetRandom();
+            _randomMana = new List<ManaColorSO>() { Pigments.Red, Pigments.Blue, Pigments.Yellow, Pigments.Purple, Pigments.Red }.GetRandom();
         }
         public override IEnumerator Execute(CombatStats stats)
         {
